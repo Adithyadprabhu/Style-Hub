@@ -5,6 +5,13 @@
 
 ---
 
+## 🌐 Live Demo & Hosting
+
+- **Live Website URL**: [https://your-stylehub-link.vercel.app](https://your-stylehub-link.vercel.app) *(Replace with your live host link)*
+- **GitHub Repository**: [https://github.com/Adithyadprabhu/Style-Hub](https://github.com/Adithyadprabhu/Style-Hub)
+
+---
+
 ## ✨ Features & Highlights
 
 ### 🏛️ 1. Haute Couture Editorial Homepage

@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleHub | About Us & Brand Story</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pink": "#E91E63",
+            "soft-pink": "#FF4F91",
+            "gold": "#D4AF37"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Desktop Glass Floating Navbar -->
+  <header class="glass-nav glass-nav-sticky hidden md:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
+    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <nav class="flex space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=women">WOMEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=men">MEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=kids">KIDS</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1 text-pink" href="about.html">ABOUT US</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="contact.html">CONTACT</a>
+    </nav>
+    
+    <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
+      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">search</span> SEARCH
+      </button>
+      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center">
+        <span class="material-symbols-outlined text-lg">favorite</span>
+        <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1" title="My Account">
+        <span class="material-symbols-outlined text-lg">account_circle</span>
+      </a>
+      <button class="btn-open-cart hover:text-white transition-colors relative flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Header Bar -->
+  <div class="flex md:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
+    <button class="p-2 text-white" id="open-mobile-nav">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
+    <div class="flex items-center space-x-2">
+      <button class="btn-open-search p-2 text-white">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="account.html" class="p-2 text-white hover:text-pink transition-colors" title="My Account">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+      <button class="btn-open-cart p-2 text-white relative">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-grow w-full">
+    
+    <!-- Hero Banner -->
+    <section class="relative h-[60vh] min-h-[450px] flex items-center justify-center overflow-hidden border-b border-white/10 bg-black">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&auto=format&fit=crop&q=80" alt="StyleHub Atelier" class="absolute inset-0 w-full h-full object-cover opacity-40 scale-105"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"></div>
+      <div class="relative z-10 text-center px-6 max-w-4xl space-y-4">
+        <span class="text-xs uppercase font-outfit tracking-[0.35em] text-pink font-bold block">OUR HERITAGE & VISION</span>
+        <h1 class="reveal-word-mask font-display text-5xl md:text-7xl font-bold text-white tracking-tight">CRAFTING TIMELESS ELEGANCE</h1>
+        <p class="text-sm md:text-base text-gray-300 max-w-2xl mx-auto font-body">Founded at the intersection of Paris couture tradition and modern architectural minimalism.</p>
+      </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="py-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6 font-outfit">
+        <span class="text-xs font-bold text-gold uppercase tracking-widest block">ATELIER ORIGINS</span>
+        <h2 class="reveal-word-mask font-display text-3xl md:text-5xl font-bold text-white leading-tight">WHERE ARCHITECTURE MEETS FLUID HIGH FASHION.</h2>
+        <p class="text-sm text-gray-400 font-body leading-relaxed">
+          Established in 2020, StyleHub was born with a single mission: to revolutionize luxury retail by offering bespoke-quality tailoring, liquid silks, and sculpted silhouettes directly to fashion connoisseurs worldwide.
+        </p>
+        <p class="text-sm text-gray-400 font-body leading-relaxed">
+          Every piece in our collection is conceived in our Paris design house and hand-crafted by master artisans using centuries-old haute couture techniques paired with cutting-edge sustainable textiles.
+        </p>
+        <div class="grid grid-cols-3 gap-6 pt-4 border-t border-white/10 text-center">
+          <div>
+            <span class="font-display text-3xl font-bold text-pink block">100%</span>
+            <span class="text-[11px] text-gray-400 uppercase tracking-wider">Sustainable Silk</span>
+          </div>
+          <div>
+            <span class="font-display text-3xl font-bold text-gold block">4</span>
+            <span class="text-[11px] text-gray-400 uppercase tracking-wider">Global Flagships</span>
+          </div>
+          <div>
+            <span class="font-display text-3xl font-bold text-white block">50k+</span>
+            <span class="text-[11px] text-gray-400 uppercase tracking-wider">Patrons Worldwide</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative h-[480px] rounded-2xl overflow-hidden glass-card border border-white/10">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000&auto=format&fit=crop&q=80" alt="Design House Atelier" class="w-full h-full object-cover opacity-90"/>
+      </div>
+    </section>
+
+    <!-- Designers & Creative Team -->
+    <section class="py-20 bg-[#08080A] border-t border-b border-white/10">
+      <div class="px-6 md:px-12 max-w-7xl mx-auto text-center space-y-4 mb-14">
+        <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold block">MASTERS OF CRAFT</span>
+        <h2 class="reveal-word-mask font-display text-4xl md:text-5xl font-bold text-white">OUR CREATIVE DIRECTORS</h2>
+        <p class="text-xs text-gray-400 max-w-lg mx-auto font-body">Meet the visionary designers crafting our seasonal runway drops and private bespoke commissions.</p>
+      </div>
+
+      <div class="px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="glass-card p-6 border border-white/10 text-center space-y-4 hover-lift">
+          <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-2 border-pink/50">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80" alt="Elena Rostova" class="w-full h-full object-cover"/>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Elena Rostova</h3>
+            <span class="text-xs text-gold uppercase tracking-widest font-outfit font-semibold block mt-0.5">Head of Haute Couture</span>
+          </div>
+          <p class="text-xs text-gray-400 font-body leading-relaxed">Former Paris Fashion Week lead embroiderer, bringing liquid metal drapes and sculptural tulle to the modern runway.</p>
+        </div>
+
+        <div class="glass-card p-6 border border-white/10 text-center space-y-4 hover-lift">
+          <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-2 border-gold/50">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80" alt="Julian Sterling" class="w-full h-full object-cover"/>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Julian Sterling</h3>
+            <span class="text-xs text-gold uppercase tracking-widest font-outfit font-semibold block mt-0.5">Director of Tailoring & Menswear</span>
+          </div>
+          <p class="text-xs text-gray-400 font-body leading-relaxed">Master Savile Row trained tailor specializing in sharp double-breasted tuxedo coats and cashmere overcoats.</p>
+        </div>
+
+        <div class="glass-card p-6 border border-white/10 text-center space-y-4 hover-lift">
+          <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-2 border-pink/50">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80" alt="Aria Vance" class="w-full h-full object-cover"/>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Aria Vance</h3>
+            <span class="text-xs text-gold uppercase tracking-widest font-outfit font-semibold block mt-0.5">Head of Sustainable Innovation</span>
+          </div>
+          <p class="text-xs text-gray-400 font-body leading-relaxed">Pioneering zero-waste pattern-making and bio-based Aurora silk weaves for ethical luxury fashion.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sustainability Commitments -->
+    <section class="py-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="relative h-[420px] rounded-2xl overflow-hidden glass-card border border-white/10 order-2 md:order-1">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1000&auto=format&fit=crop&q=80" alt="Sustainability" class="w-full h-full object-cover opacity-85"/>
+      </div>
+      
+      <div class="space-y-6 font-outfit order-1 md:order-2">
+        <span class="text-xs font-bold text-pink uppercase tracking-widest block">ETHICAL CRAFTSMANSHIP</span>
+        <h2 class="reveal-word-mask font-display text-3xl md:text-5xl font-bold text-white leading-tight">CONSCIOUS LUXURY FOR THE FUTURE.</h2>
+        <p class="text-sm text-gray-400 font-body leading-relaxed">
+          We believe true luxury should leave zero footprint on the planet. From conflict-free crystal embellishments to fair-trade silk farming in Northern Italy, we ensure full transparency in our supply chain.
+        </p>
+        <ul class="space-y-3 text-xs text-gray-300 font-outfit">
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-pink text-base">check_circle</span> 100% Certified Organic & Recycled Silk Weaves</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-pink text-base">check_circle</span> Zero Plastic Carbon Neutral Express Packaging</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-pink text-base">check_circle</span> Fair-Wage Artisan Guild Partnerships in Milan & Paris</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto">
+    <div class="px-6 md:px-12 py-10 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
+      <p>© 2026 StyleHub. All rights reserved.</p>
+      <div class="mt-4 md:mt-0 flex space-x-6">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="collection.html" class="hover:text-white">Collections</a>
+        <a href="about.html" class="text-white">About Us</a>
+        <a href="contact.html" class="hover:text-white">Contact Us</a>
+        <a href="account.html" class="hover:text-white">My Account</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

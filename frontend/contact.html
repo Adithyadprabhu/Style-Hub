@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleHub | Contact Us & Atelier Store Locator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pink": "#E91E63",
+            "soft-pink": "#FF4F91",
+            "gold": "#D4AF37"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Desktop Glass Floating Navbar -->
+  <header class="glass-nav glass-nav-sticky hidden md:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
+    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <nav class="flex space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=women">WOMEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=men">MEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=kids">KIDS</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="about.html">ABOUT US</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1 text-pink" href="contact.html">CONTACT</a>
+    </nav>
+    
+    <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
+      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">search</span> SEARCH
+      </button>
+      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center">
+        <span class="material-symbols-outlined text-lg">favorite</span>
+        <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1" title="My Account">
+        <span class="material-symbols-outlined text-lg">account_circle</span>
+      </a>
+      <button class="btn-open-cart hover:text-white transition-colors relative flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Header Bar -->
+  <div class="flex md:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
+    <button class="p-2 text-white" id="open-mobile-nav">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
+    <div class="flex items-center space-x-2">
+      <button class="btn-open-search p-2 text-white">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="account.html" class="p-2 text-white hover:text-pink transition-colors" title="My Account">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+      <button class="btn-open-cart p-2 text-white relative">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-grow w-full max-w-7xl mx-auto px-6 md:px-12 py-12">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-3 font-outfit">
+      <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold block">ATELIER CONCIERGE</span>
+      <h1 class="reveal-word-mask font-display text-4xl md:text-6xl font-bold text-white">GET IN TOUCH</h1>
+      <p class="text-xs md:text-sm text-gray-400 font-body">Our client advisors and master tailors are available for private consultations, order assistance, and fitting appointments.</p>
+    </div>
+
+    <!-- Grid Container: Contact Form + Info -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+      
+      <!-- Contact Form Column -->
+      <div class="lg:col-span-7 glass-card p-8 md:p-10 border border-white/10 space-y-6 font-outfit">
+        <h2 class="font-display text-2xl font-bold text-white pb-4 border-b border-white/10">SEND AN INQUIRY</h2>
+        
+        <form onsubmit="event.preventDefault(); showToast('Thank you! Your message has been sent to our concierge team.'); this.reset();" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="text-xs font-bold uppercase text-gray-400 block mb-2">First Name *</label>
+              <input type="text" required placeholder="Sophia" class="w-full px-4 py-3 bg-black border border-white/20 rounded-xl text-sm text-white focus:outline-none focus:border-pink"/>
+            </div>
+            <div>
+              <label class="text-xs font-bold uppercase text-gray-400 block mb-2">Last Name *</label>
+              <input type="text" required placeholder="Sterling" class="w-full px-4 py-3 bg-black border border-white/20 rounded-xl text-sm text-white focus:outline-none focus:border-pink"/>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="text-xs font-bold uppercase text-gray-400 block mb-2">Email Address *</label>
+              <input type="email" required placeholder="sophia@example.com" class="w-full px-4 py-3 bg-black border border-white/20 rounded-xl text-sm text-white focus:outline-none focus:border-pink"/>
+            </div>
+            <div>
+              <label class="text-xs font-bold uppercase text-gray-400 block mb-2">Phone Number</label>
+              <input type="tel" placeholder="+1 (555) 000-0000" class="w-full px-4 py-3 bg-black border border-white/20 rounded-xl text-sm text-white focus:outline-none focus:border-pink"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-2">Inquiry Type *</label>
+            <select class="w-full px-4 py-3 bg-black border border-white/20 rounded-xl text-sm text-white focus:outline-none focus:border-pink">
+              <option value="fitting">Private Atelier Fitting Appointment</option>
+              <option value="order">Order Status & Customization</option>
+              <option value="couture">Bespoke Haute Couture Inquiry</option>
+              <option value="media">PR, Media & Editorial Styling</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-2">Message *</label>
+            <textarea rows="4" required placeholder="Describe your request or appointment preference..." class="w-full px-4 py-3 bg-black border border-white/20 rounded-xl text-sm text-white focus:outline-none focus:border-pink"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-4 text-xs font-bold uppercase tracking-widest">SEND MESSAGE TO CONCIERGE</button>
+        </form>
+      </div>
+
+      <!-- Store Hours & Direct Contact Info -->
+      <div class="lg:col-span-5 space-y-6 font-outfit">
+        
+        <div class="glass-card p-6 border border-white/10 space-y-4">
+          <div class="flex items-center space-x-3 text-pink">
+            <span class="material-symbols-outlined text-2xl">call</span>
+            <h3 class="font-display text-lg font-bold text-white">DIRECT CLIENT SERVICES</h3>
+          </div>
+          <p class="text-xs text-gray-400 font-body">Our concierge desk operates 24/7 for VIP patrons and urgent fitting inquiries.</p>
+          <div class="space-y-2 text-xs pt-2 border-t border-white/10">
+            <p class="text-white"><strong class="text-gold">Phone:</strong> +1 (800) 789-5342 / +44 20 7946 0912</p>
+            <p class="text-white"><strong class="text-gold">Email:</strong> concierge@stylehub.com</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 border border-white/10 space-y-4">
+          <div class="flex items-center space-x-3 text-gold">
+            <span class="material-symbols-outlined text-2xl">schedule</span>
+            <h3 class="font-display text-lg font-bold text-white">ATELIER HOURS</h3>
+          </div>
+          <ul class="space-y-2 text-xs text-gray-300 font-outfit">
+            <li class="flex justify-between border-b border-white/10 pb-1">
+              <span>Monday — Friday:</span>
+              <span class="text-white font-semibold">10:00 AM – 8:00 PM EST</span>
+            </li>
+            <li class="flex justify-between border-b border-white/10 pb-1">
+              <span>Saturday:</span>
+              <span class="text-white font-semibold">11:00 AM – 7:00 PM EST</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Sunday:</span>
+              <span class="text-pink font-semibold">By Private Appointment Only</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Store Locator Section -->
+    <section class="border-t border-white/10 pt-16 font-outfit">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold text-gold uppercase tracking-widest block">FLAGSHIP BOUTIQUES</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-white">GLOBAL ATELIER LOCATIONS</h2>
+        <p class="text-xs text-gray-400 font-body">Visit our physical boutiques for bespoke fittings and runway collection debuts.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="glass-card p-6 border border-white/10 space-y-3 hover-lift">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">New York</h3>
+            <span class="material-symbols-outlined text-pink">location_on</span>
+          </div>
+          <p class="text-xs text-gray-400 font-body">740 Madison Avenue, Upper East Side, NY 10065</p>
+          <span class="text-[11px] text-gold font-bold block">+1 (212) 555-0198</span>
+        </div>
+
+        <div class="glass-card p-6 border border-white/10 space-y-3 hover-lift">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">Paris</h3>
+            <span class="material-symbols-outlined text-pink">location_on</span>
+          </div>
+          <p class="text-xs text-gray-400 font-body">32 Avenue Montaigne, 75008 Paris, France</p>
+          <span class="text-[11px] text-gold font-bold block">+33 1 42 68 55 00</span>
+        </div>
+
+        <div class="glass-card p-6 border border-white/10 space-y-3 hover-lift">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">Milan</h3>
+            <span class="material-symbols-outlined text-pink">location_on</span>
+          </div>
+          <p class="text-xs text-gray-400 font-body">Via Montenapoleone 14, 20121 Milano, Italy</p>
+          <span class="text-[11px] text-gold font-bold block">+39 02 7600 1234</span>
+        </div>
+
+        <div class="glass-card p-6 border border-white/10 space-y-3 hover-lift">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">Tokyo</h3>
+            <span class="material-symbols-outlined text-pink">location_on</span>
+          </div>
+          <p class="text-xs text-gray-400 font-body">5-7-21 Minamiaoyama, Minato-ku, Tokyo 107-0062</p>
+          <span class="text-[11px] text-gold font-bold block">+81 3 5468 9000</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto">
+    <div class="px-6 md:px-12 py-10 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
+      <p>© 2026 StyleHub. All rights reserved.</p>
+      <div class="mt-4 md:mt-0 flex space-x-6">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="collection.html" class="hover:text-white">Collections</a>
+        <a href="about.html" class="hover:text-white">About Us</a>
+        <a href="contact.html" class="text-white">Contact Us</a>
+        <a href="account.html" class="hover:text-white">My Account</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

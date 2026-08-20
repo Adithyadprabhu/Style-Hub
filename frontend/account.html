@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleHub | My StyleHub Dashboard</title>
+  <meta name="description" content="Your personal StyleHub fashion dashboard — manage orders, wishlist, addresses, and profile settings."/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/account-dashboard.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pink":      "#E91E63",
+            "soft-pink": "#FF4F91",
+            "gold":      "#D4AF37"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- ── ACCOUNT AMBIENT BACKGROUND ORBS ──────────────────────────── -->
+  <div class="acc-ambient-layer" aria-hidden="true">
+    <div class="acc-orb-pink"></div>
+    <div class="acc-orb-violet"></div>
+    <div class="acc-orb-gold"></div>
+  </div>
+
+  <!-- ── DESKTOP FLOATING GLASS NAVBAR ────────────────────────────── -->
+  <div class="acc-nav-float-wrapper hidden md:block">
+    <header class="acc-glass-navbar flex justify-between items-center w-full" role="banner">
+      <a class="acc-logo" href="index.html" aria-label="StyleHub home">STYLEHUB</a>
+
+      <nav class="flex space-x-8" aria-label="Main navigation">
+        <a class="acc-nav-link" href="collection.html?category=women">Women</a>
+        <a class="acc-nav-link" href="collection.html?category=men">Men</a>
+        <a class="acc-nav-link" href="collection.html?category=kids">Kids</a>
+        <a class="acc-nav-link" href="collection.html?category=new">New</a>
+      </nav>
+
+      <div class="flex items-center gap-1" aria-label="User actions">
+        <button class="acc-icon-btn btn-open-search" aria-label="Open search">
+          <span class="material-symbols-outlined text-lg">search</span> SEARCH
+        </button>
+        <a href="account.html?tab=wishlist" class="acc-icon-btn relative" aria-label="Wishlist">
+          <span class="material-symbols-outlined text-lg">favorite</span>
+          <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+        </a>
+        <a href="account.html" class="acc-icon-btn active-account" aria-label="My Account" title="My Account">
+          <span class="material-symbols-outlined text-lg">account_circle</span>
+        </a>
+        <button class="acc-icon-btn btn-open-cart relative" aria-label="Shopping bag">
+          <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
+          <span class="cart-badge-count badge-count" style="display:none">0</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- ── MOBILE HEADER BAR ─────────────────────────────────────────── -->
+  <div class="acc-mobile-header flex md:hidden justify-between items-center w-full px-5 h-16" role="banner">
+    <button class="p-2 text-white" id="open-mobile-nav" aria-label="Open navigation menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
+    <div class="flex items-center space-x-1">
+      <button class="acc-icon-btn btn-open-search p-2" aria-label="Search">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="account.html" class="acc-icon-btn active-account p-2" aria-label="My Account">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+      <button class="acc-icon-btn btn-open-cart p-2 relative" aria-label="Shopping bag">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── MOBILE NAV DRAWER ─────────────────────────────────────────── -->
+  <div class="fixed inset-0 bg-black/80 z-[55] hidden transition-opacity" id="mobile-nav-overlay"></div>
+  <nav class="fixed left-0 top-0 h-full w-80 z-[60] bg-[#0D0D0F] border-r border-white/10 flex flex-col p-6 transform -translate-x-full transition-transform duration-300 md:hidden" id="mobile-nav" aria-label="Mobile navigation">
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-white">STYLEHUB</h2>
+        <p class="text-xs text-[#A8A8A8] mt-1">Collection 2026</p>
+      </div>
+      <button class="p-2 text-white" id="close-mobile-nav" aria-label="Close navigation">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto space-y-3 font-outfit text-xs uppercase tracking-widest">
+      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors" href="index.html">
+        <span class="material-symbols-outlined">home</span><span>Home</span>
+      </a>
+      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors" href="collection.html?category=women">
+        <span class="material-symbols-outlined">female</span><span>Women</span>
+      </a>
+      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors" href="collection.html?category=men">
+        <span class="material-symbols-outlined">male</span><span>Men</span>
+      </a>
+      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors" href="collection.html?category=kids">
+        <span class="material-symbols-outlined">child_care</span><span>Kids</span>
+      </a>
+      <a class="flex items-center space-x-4 bg-pink text-white rounded-lg p-3 font-semibold" href="account.html">
+        <span class="material-symbols-outlined">person</span><span>My StyleHub</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ───────────────────────────────────────────────── -->
+  <div class="acc-main flex flex-col flex-grow" role="main">
+
+    <!-- Hero Title Section -->
+    <section class="acc-hero-section" aria-labelledby="acc-page-title">
+      <div class="acc-hero-ghost" aria-hidden="true">STYLEHUB</div>
+      <div class="acc-hero-content">
+        <p class="acc-hero-eyebrow">Personal Atelier Dashboard</p>
+        <h1 class="reveal-word-mask acc-hero-title" id="acc-page-title">MY STYLEHUB</h1>
+        <p class="acc-hero-subtitle">Your Personal Fashion Space</p>
+      </div>
+    </section>
+
+    <!-- Dashboard Stat Cards -->
+    <div class="acc-stats-row" role="region" aria-label="Account statistics">
+      <div class="acc-stat-card">
+        <span class="material-symbols-outlined acc-stat-icon" aria-hidden="true">local_shipping</span>
+        <span class="acc-stat-label">Orders</span>
+        <span class="acc-stat-value" id="stat-count-orders">00</span>
+      </div>
+      <div class="acc-stat-card">
+        <span class="material-symbols-outlined acc-stat-icon" aria-hidden="true">favorite</span>
+        <span class="acc-stat-label">Wishlist</span>
+        <span class="acc-stat-value" id="stat-count-wishlist">00</span>
+      </div>
+      <div class="acc-stat-card stat-rewards">
+        <span class="material-symbols-outlined acc-stat-icon" aria-hidden="true">stars</span>
+        <span class="acc-stat-label">Rewards</span>
+        <span class="acc-stat-value">2,450</span>
+      </div>
+      <div class="acc-stat-card">
+        <span class="material-symbols-outlined acc-stat-icon" aria-hidden="true">home_pin</span>
+        <span class="acc-stat-label">Saved</span>
+        <span class="acc-stat-value" id="stat-count-saved">02</span>
+      </div>
+    </div>
+
+    <!-- ── PROFILE HERO CARD ─────────────────────────────────────────── -->
+    <section class="acc-profile-section" aria-label="User profile">
+      <div class="acc-profile-card-inner">
+        <div class="acc-profile-body">
+
+          <!-- Left: Avatar + Identity -->
+          <div class="acc-profile-left">
+
+            <!-- Avatar with gradient ring -->
+            <div class="acc-avatar-wrap"
+                 onclick="triggerAvatarUpload()"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Change profile photo"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')triggerAvatarUpload()">
+              <input type="file" id="avatar-file-input" accept="image/*" class="hidden" style="display:none" onchange="handleAvatarFileChange(event)"/>
+              <div class="acc-avatar-ring">
+                <img id="usr-avatar"
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+                  alt="Profile photo"
+                  class="acc-avatar-img"/>
+                <div class="acc-avatar-overlay" aria-hidden="true">
+                  <span class="material-symbols-outlined">photo_camera</span>
+                </div>
+              </div>
+              <span class="acc-status-dot" title="Online" aria-label="Online status"></span>
+            </div>
+
+            <!-- Name, Badges & Meta -->
+            <div>
+              <div class="acc-badge-row">
+                <span class="acc-badge acc-badge-gold">
+                  <span class="material-symbols-outlined acc-badge-icon" aria-hidden="true">auto_awesome</span>
+                  VIP Platinum Member
+                </span>
+                <span class="acc-badge acc-badge-pink">Member Since 2024</span>
+              </div>
+              <h2 id="usr-name" class="acc-profile-name">Sophia Sterling</h2>
+              <div class="acc-meta-row" aria-label="Contact information">
+                <span class="acc-meta-chip">
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <span id="usr-email">sophia.sterling@fashion.com</span>
+                </span>
+                <span class="acc-meta-chip">
+                  <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                  <span id="usr-phone">+1 (555) 234-5678</span>
+                </span>
+                <span class="acc-meta-chip">
+                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  <span id="usr-location">New York, USA</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Rewards widget + Sign Out -->
+          <div class="acc-profile-right">
+
+            <!-- Atelier Rewards Widget -->
+            <div class="acc-rewards-widget" aria-label="Atelier Rewards Points">
+              <div class="acc-sparkles" aria-hidden="true">
+                <span class="acc-sparkle">✦</span>
+                <span class="acc-sparkle">✦</span>
+                <span class="acc-sparkle">✦</span>
+              </div>
+              <span class="acc-rewards-label">Atelier Rewards</span>
+              <div class="acc-rewards-number-wrap">
+                <span class="acc-rewards-number">2,450</span>
+                <span class="acc-rewards-unit">POINTS</span>
+              </div>
+              <div class="acc-rewards-bar-wrap">
+                <div class="acc-rewards-bar-fill"
+                     role="progressbar"
+                     aria-valuenow="82"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-label="82% to Gold Status"></div>
+              </div>
+              <span class="acc-rewards-bar-label">82% to Gold Status</span>
+            </div>
+
+            <!-- Sign Out -->
+            <a href="auth.html"
+               onclick="showToast('Signed out successfully')"
+               class="acc-signout-btn"
+               aria-label="Sign out of your account">
+              <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">logout</span>
+              SIGN OUT
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DASHBOARD GRID ────────────────────────────────────────────── -->
+    <div class="acc-dashboard-grid">
+
+      <!-- Glass Sidebar Navigation -->
+      <aside class="acc-sidebar" aria-label="Dashboard sections" role="tablist">
+        <button onclick="switchTab('orders')"
+                id="tab-btn-orders"
+                class="acc-nav-item acc-nav-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="tab-content-orders">
+          <span class="material-symbols-outlined acc-nav-icon" aria-hidden="true">local_shipping</span>
+          <span>Orders</span>
+        </button>
+        <button onclick="switchTab('wishlist')"
+                id="tab-btn-wishlist"
+                class="acc-nav-item"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-content-wishlist">
+          <span class="material-symbols-outlined acc-nav-icon" aria-hidden="true">favorite</span>
+          <span>Saved Wishlist</span>
+        </button>
+        <button onclick="switchTab('addresses')"
+                id="tab-btn-addresses"
+                class="acc-nav-item"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-content-addresses">
+          <span class="material-symbols-outlined acc-nav-icon" aria-hidden="true">home_pin</span>
+          <span>Saved Addresses</span>
+        </button>
+        <button onclick="switchTab('sizes')"
+                id="tab-btn-sizes"
+                class="acc-nav-item"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-content-sizes">
+          <span class="material-symbols-outlined acc-nav-icon" aria-hidden="true">straighten</span>
+          <span>Size Preferences</span>
+        </button>
+        <button onclick="switchTab('settings')"
+                id="tab-btn-settings"
+                class="acc-nav-item"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-content-settings">
+          <span class="material-symbols-outlined acc-nav-icon" aria-hidden="true">manage_accounts</span>
+          <span>Profile Settings</span>
+        </button>
+      </aside>
+
+      <!-- Main Dashboard Content Area -->
+      <div class="acc-content-area">
+
+        <!-- ── TAB 1: ORDERS (dynamically rendered) ───────────────── -->
+        <div id="tab-content-orders"
+             class="space-y-5 acc-tab-pane"
+             role="tabpanel"
+             aria-labelledby="tab-btn-orders">
+        </div>
+
+        <!-- ── TAB 2: WISHLIST ───────────────────────────────────── -->
+        <div id="tab-content-wishlist"
+             class="hidden acc-tab-pane"
+             role="tabpanel"
+             aria-labelledby="tab-btn-wishlist">
+          <h2 class="acc-section-title mb-6">SAVED FOR LATER.</h2>
+          <div id="wishlist-cards-grid"
+               class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          </div>
+        </div>
+
+        <!-- ── TAB 3: SAVED ADDRESSES ───────────────────────────── -->
+        <div id="tab-content-addresses"
+             class="hidden space-y-6 acc-tab-pane"
+             role="tabpanel"
+             aria-labelledby="tab-btn-addresses">
+          <div class="flex flex-wrap justify-between items-start gap-4 pb-5 border-b border-white/10">
+            <div>
+              <h3 class="acc-section-title">SAVED ADDRESSES</h3>
+              <p class="text-xs text-[#9A9AA3] font-outfit mt-1.5">
+                Manage your default shipping and billing addresses for express checkout.
+              </p>
+            </div>
+            <button onclick="openAddressModal()"
+                    class="acc-add-btn"
+                    aria-label="Add new address">
+              + ADD NEW ADDRESS
+            </button>
+          </div>
+
+          <div id="addresses-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Dynamically populated by renderAddressesTab() -->
+          </div>
+        </div>
+
+        <!-- ── TAB 4: SIZE PREFERENCES ───────────────────────────── -->
+        <div id="tab-content-sizes"
+             class="hidden acc-tab-pane"
+             role="tabpanel"
+             aria-labelledby="tab-btn-sizes">
+          <div class="acc-glass-form">
+            <h3 class="acc-form-title">MY SIZE &amp; FIT PROFILE</h3>
+            <p class="acc-form-sub">Set your default sizes for tailored recommendations across all atelier drops.</p>
+            <form onsubmit="event.preventDefault(); showToast('Size preferences saved successfully!');" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">
+                    Apparel Dress Size
+                  </label>
+                  <select class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none">
+                    <option value="XS">Extra Small (XS / EU 34)</option>
+                    <option value="S">Small (S / EU 36)</option>
+                    <option value="M" selected>Medium (M / EU 38)</option>
+                    <option value="L">Large (L / EU 40)</option>
+                    <option value="XL">Extra Large (XL / EU 42)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">
+                    Footwear Shoe Size
+                  </label>
+                  <select class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none">
+                    <option value="37">EU 37 / US 6.5</option>
+                    <option value="38" selected>EU 38 / US 7.5</option>
+                    <option value="39">EU 39 / US 8.5</option>
+                    <option value="40">EU 40 / US 9.5</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">
+                  Preferred Tailoring &amp; Silhouette
+                </label>
+                <select class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none">
+                  <option value="fitted">Precision Tailored Fit</option>
+                  <option value="architectural" selected>Architectural &amp; Sculptural Oversized</option>
+                  <option value="fluid">Fluid &amp; Cascading Silk Cut</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">
+                  Preferred Fabric Palette
+                </label>
+                <select class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none">
+                  <option value="silk" selected>Organic Aurora Silk &amp; Satin</option>
+                  <option value="cashmere">Wool &amp; Cashmere Tailoring</option>
+                  <option value="organza">Cascading Organza &amp; Tulle</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary text-xs py-3">UPDATE SIZE PROFILE</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ── TAB 5: PROFILE SETTINGS ──────────────────────────── -->
+        <div id="tab-content-settings"
+             class="hidden space-y-5 acc-tab-pane"
+             role="tabpanel"
+             aria-labelledby="tab-btn-settings">
+
+          <!-- Personal Information -->
+          <div class="acc-glass-form">
+            <h3 class="acc-form-title">PERSONAL INFORMATION</h3>
+            <p class="acc-form-sub">Update your account details and personal information.</p>
+            <form onsubmit="handleProfileUpdate(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">Full Name</label>
+                  <input id="input-usr-name"
+                         type="text"
+                         value="Sophia Sterling"
+                         required
+                         class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none"/>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">Email Address</label>
+                  <input id="input-usr-email"
+                         type="email"
+                         value="sophia.sterling@fashion.com"
+                         required
+                         class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none"/>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">Phone Number</label>
+                  <input id="input-usr-phone"
+                         type="tel"
+                         value="+1 (555) 234-5678"
+                         class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none"/>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">Preferred Currency</label>
+                  <select class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none">
+                    <option value="USD" selected>USD ($ - United States Dollar)</option>
+                    <option value="EUR">EUR (€ - Euro)</option>
+                    <option value="GBP">GBP (£ - British Pound)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary text-xs py-3">SAVE PERSONAL INFO</button>
+            </form>
+          </div>
+
+          <!-- Security & Password -->
+          <div class="acc-glass-form">
+            <h3 class="acc-form-title">SECURITY &amp; PASSWORD</h3>
+            <p class="acc-form-sub">Keep your account secure with a strong, unique password.</p>
+            <form onsubmit="event.preventDefault(); showToast('Password updated successfully!'); this.reset();" class="space-y-4">
+              <div>
+                <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">Current Password</label>
+                <input type="password" placeholder="••••••••••••"
+                       class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none"/>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">New Password</label>
+                  <input type="password" placeholder="••••••••••••"
+                         class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none"/>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 font-outfit tracking-wider">Confirm New Password</label>
+                  <input type="password" placeholder="••••••••••••"
+                         class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white focus:border-pink focus:outline-none"/>
+                </div>
+              </div>
+              <button type="submit" class="btn-secondary text-xs py-3">UPDATE SECURITY PASSWORD</button>
+            </form>
+          </div>
+
+          <!-- Communication Preferences -->
+          <div class="acc-glass-form">
+            <h3 class="acc-form-title">COMMUNICATION PREFERENCES</h3>
+            <p class="acc-form-sub">Manage how we keep you informed about your orders and exclusive events.</p>
+            <div class="space-y-3 text-xs text-gray-300 font-outfit">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked class="rounded border-white/20 bg-black text-pink focus:ring-pink"/>
+                <span>Receive Order Status &amp; Shipment Tracking Notifications via SMS</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked class="rounded border-white/20 bg-black text-pink focus:ring-pink"/>
+                <span>Private Atelier Runway Drop Invites &amp; Exclusive Collection Previews</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked class="rounded border-white/20 bg-black text-pink focus:ring-pink"/>
+                <span>VIP Birthday Rewards &amp; Anniversary Atelier Credits</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <!-- End tab panels -->
+
+      </div>
+      <!-- End content area -->
+
+    </div>
+    <!-- End dashboard grid -->
+
+  </div>
+  <!-- End acc-main -->
+
+  <!-- ── ADDRESS MANAGEMENT MODAL (ADD / EDIT) ───────────────────────── -->
+  <div id="address-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="address-modal-title">
+    <div id="address-modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0" onclick="closeAddressModal()"></div>
+    <div id="address-modal-card" class="relative z-10 w-full max-w-lg bg-[#0E0E12] border border-white/15 rounded-2xl shadow-2xl p-6 md:p-8 transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto font-outfit">
+      
+      <div class="flex justify-between items-center pb-4 mb-5 border-b border-white/10">
+        <div>
+          <h3 id="address-modal-title" class="font-display text-2xl font-bold text-white">ADD NEW ADDRESS</h3>
+          <p class="text-xs text-gray-400 mt-1">Fill in the details for your shipping destination.</p>
+        </div>
+        <button onclick="closeAddressModal()" class="p-2 text-gray-400 hover:text-white transition-colors rounded-full hover:bg-white/10" aria-label="Close modal">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <form id="address-form" onsubmit="handleAddressSubmit(event)" class="space-y-4">
+        <input type="hidden" id="addr-id" value=""/>
+        
+        <div>
+          <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">Address Nickname / Label</label>
+          <input id="addr-label" type="text" placeholder="e.g. Home, Office, Villa" required
+                 class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">Full Recipient Name</label>
+          <input id="addr-fullname" type="text" placeholder="e.g. Sophia Sterling" required
+                 class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">Street Address</label>
+            <input id="addr-street" type="text" placeholder="e.g. 742 Evergreen Terrace" required
+                   class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">Apt / Suite</label>
+            <input id="addr-apt" type="text" placeholder="Apt 4B"
+                   class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">City</label>
+            <input id="addr-city" type="text" placeholder="New York" required
+                   class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">State / Province</label>
+            <input id="addr-state" type="text" placeholder="NY" required
+                   class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">Postal / Zip</label>
+            <input id="addr-zip" type="text" placeholder="10001" required
+                   class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">Country</label>
+            <select id="addr-country" class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none">
+              <option value="United States" selected>United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="France">France</option>
+              <option value="Italy">Italy</option>
+              <option value="Germany">Germany</option>
+              <option value="Canada">Canada</option>
+              <option value="Japan">Japan</option>
+              <option value="Australia">Australia</option>
+              <option value="United Arab Emirates">United Arab Emirates</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-gray-400 block mb-1.5 tracking-wider">Phone Number</label>
+            <input id="addr-phone" type="tel" placeholder="+1 (555) 234-5678" required
+                   class="w-full px-4 py-2.5 text-sm bg-black/60 border border-white/20 rounded-xl text-white focus:border-pink focus:outline-none"/>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input id="addr-default" type="checkbox" class="rounded border-white/20 bg-black text-pink focus:ring-pink w-4 h-4"/>
+            <span class="text-xs text-gray-300 font-medium">Set as default shipping address</span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+          <button type="button" onclick="closeAddressModal()" class="btn-secondary text-xs py-2.5 px-5">Cancel</button>
+          <button type="submit" class="btn-primary text-xs py-2.5 px-6">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+  <footer class="acc-footer w-full mt-auto">
+    <div class="px-6 md:px-12 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
+      <p>© 2026 StyleHub. All rights reserved.</p>
+      <div class="mt-4 md:mt-0 flex space-x-6">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="collection.html" class="hover:text-white transition-colors">Shop</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ────────────────────────────────────────────────────── -->
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tabParam = urlParams.get("tab");
+      if (tabParam) switchTab(tabParam);
+      loadUserProfile();
+      renderAccount();
+      renderStatCards();
+
+      // Listen for cross-component address updates
+      window.addEventListener("addresses-updated", () => {
+        renderAddressesTab();
+        renderStatCards();
+      });
+    });
+
+    /* ── AVATAR UPLOAD & PROFILE SYNC ───────────────────────────────── */
+    function triggerAvatarUpload() {
+      const fileInput = document.getElementById('avatar-file-input');
+      if (fileInput) {
+        fileInput.value = ''; // Reset to allow re-selecting same file
+        fileInput.click();
+      }
+    }
+
+    function handleAvatarFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (JPG, PNG, WEBP).');
+        return;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('Image size exceeds 8MB. Please choose a smaller photo.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const avatarImg = document.getElementById('usr-avatar');
+        if (avatarImg) {
+          avatarImg.src = dataUrl;
+        }
+
+        const store = window.styleHubStore;
+        if (store) {
+          store.updateUser({ avatar: dataUrl });
+        }
+
+        showToast('Profile photo updated successfully!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadUserProfile() {
+      const store = window.styleHubStore;
+      if (!store) return;
+      const user = store.getUser ? store.getUser() : null;
+      if (!user) return;
+
+      const avatarImg = document.getElementById('usr-avatar');
+      if (avatarImg && user.avatar) avatarImg.src = user.avatar;
+
+      const nameEl = document.getElementById('usr-name');
+      if (nameEl && user.name) nameEl.textContent = user.name;
+
+      const emailEl = document.getElementById('usr-email');
+      if (emailEl && user.email) emailEl.textContent = user.email;
+
+      const phoneEl = document.getElementById('usr-phone');
+      if (phoneEl && user.phone) phoneEl.textContent = user.phone;
+
+      const inputName = document.getElementById('input-usr-name');
+      if (inputName && user.name) inputName.value = user.name;
+
+      const inputEmail = document.getElementById('input-usr-email');
+      if (inputEmail && user.email) inputEmail.value = user.email;
+
+      const inputPhone = document.getElementById('input-usr-phone');
+      if (inputPhone && user.phone) inputPhone.value = user.phone;
+    }
+
+    /* ── TAB SWITCHING ──────────────────────────────────────────────── */
+    function switchTab(tabName) {
+      const tabs = ['orders', 'wishlist', 'addresses', 'sizes', 'settings'];
+      tabs.forEach(t => {
+        const btn     = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`tab-content-${t}`);
+        if (!btn || !content) return;
+
+        if (t === tabName) {
+          btn.className = 'acc-nav-item acc-nav-active';
+          btn.setAttribute('aria-selected', 'true');
+          content.classList.remove('hidden');
+          // Re-trigger tab pane entrance animation
+          content.classList.remove('acc-tab-pane');
+          void content.offsetWidth; // force reflow
+          content.classList.add('acc-tab-pane');
+        } else {
+          btn.className = 'acc-nav-item';
+          btn.setAttribute('aria-selected', 'false');
+          content.classList.add('hidden');
+        }
+      });
+
+      if (tabName === 'wishlist')  renderWishlistTab();
+      if (tabName === 'orders')    renderOrdersTab();
+      if (tabName === 'addresses') renderAddressesTab();
+    }
+
+    /* ── ACCOUNT INITIALISER ────────────────────────────────────────── */
+    function renderAccount() {
+      renderOrdersTab();
+      renderWishlistTab();
+      renderAddressesTab();
+    }
+
+    /* ── PROFILE UPDATE ─────────────────────────────────────────────── */
+    function handleProfileUpdate(event) {
+      event.preventDefault();
+      const store = window.styleHubStore;
+      if (!store) return;
+
+      const name  = document.getElementById('input-usr-name').value.trim();
+      const email = document.getElementById('input-usr-email').value.trim();
+      const phone = document.getElementById('input-usr-phone').value.trim();
+
+      if (!name || !email) {
+        showToast('Name and email are required.');
+        return;
+      }
+
+      store.updateUser({ name, email, phone });
+
+      // Reflect changes live in the profile header
+      const nameEl  = document.getElementById('usr-name');
+      const emailEl = document.getElementById('usr-email');
+      const phoneEl = document.getElementById('usr-phone');
+      if (nameEl)  nameEl.textContent  = name;
+      if (emailEl) emailEl.textContent = email;
+      if (phoneEl) phoneEl.textContent = phone;
+
+      showToast('Profile updated successfully!');
+    }
+
+    /* ── STAT CARDS ─────────────────────────────────────────────────── */
+    function renderStatCards() {
+      const store = window.styleHubStore;
+      if (!store) return;
+      const orders    = store.getOrders    ? store.getOrders()    : [];
+      const wishlist  = store.getWishlist  ? store.getWishlist()  : [];
+      const addresses = store.getAddresses ? store.getAddresses() : [];
+
+      const ordersEl    = document.getElementById('stat-count-orders');
+      const wishlistEl  = document.getElementById('stat-count-wishlist');
+      const savedAddrEl = document.getElementById('stat-count-saved');
+
+      if (ordersEl)    ordersEl.textContent    = String(orders.length).padStart(2, '0');
+      if (wishlistEl)  wishlistEl.textContent  = String(wishlist.length).padStart(2, '0');
+      if (savedAddrEl) savedAddrEl.textContent = String(addresses.length).padStart(2, '0');
+    }
+
+    /* ── ORDERS TAB RENDERER ────────────────────────────────────────── */
+    function renderOrdersTab() {
+      const store = window.styleHubStore;
+      if (!store) return;
+      const orders    = store.getOrders();
+      const container = document.getElementById("tab-content-orders");
+      if (!container) return;
+
+      // Update stat card
+      const ordersEl = document.getElementById('stat-count-orders');
+      if (ordersEl) ordersEl.textContent = String(orders.length).padStart(2, '0');
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="acc-empty-state">
+            <span class="material-symbols-outlined" style="font-size:48px;color:rgba(255,255,255,0.15);display:block;margin-bottom:16px">local_shipping</span>
+            No past orders yet.
+            <br/>
+            <a href="collection.html" class="btn-primary inline-flex mt-6" style="margin-top:24px">Shop Collection</a>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(ord => `
+        <div class="glass-card p-6 space-y-4 border border-white/10 font-outfit">
+          <div class="flex flex-wrap justify-between items-start pb-4 border-b border-white/10 gap-3">
+            <div>
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest block font-outfit">Order Reference</span>
+              <span class="font-display text-sm font-bold text-white">${ord.orderId}</span>
+              <span class="text-[10px] text-gray-500 ml-3">Date: ${ord.date}</span>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="acc-status-pill ${ord.status === 'Delivered' ? 'acc-status-delivered' : 'acc-status-processing'}">
+                <span class="acc-status-dot"></span>
+                ${ord.status}
+              </span>
+              <div class="flex items-center gap-1.5 text-[11px] font-outfit text-gray-400 bg-white/5 border border-white/10 rounded-full px-3 py-1.5">
+                <span class="material-symbols-outlined" style="font-size:14px;color:#D4AF37">local_shipping</span>
+                <span class="text-gray-500 uppercase tracking-widest" style="font-size:9px">Est. Delivery</span>
+                <span class="font-semibold text-white" style="font-size:11px">${(function() {
+                  try {
+                    const d = new Date(ord.date);
+                    d.setDate(d.getDate() + (ord.status === 'Delivered' ? 0 : 6));
+                    return ord.status === 'Delivered' ? 'Delivered' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                  } catch(e) { return 'Coming Soon'; }
+                })()}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 items-center">
+            ${ord.items.map(i => `
+              <div class="flex items-center gap-3 bg-black/60 p-2.5 rounded-xl border border-white/10 transition-all hover:border-white/20">
+                <img src="${i.image}" alt="${i.title}" class="w-12 h-14 object-cover rounded-lg bg-black shrink-0"/>
+                <div>
+                  <h5 class="font-display text-xs font-bold text-white line-clamp-1">${i.title}</h5>
+                  <p class="text-[10px] text-gray-400 mt-0.5">Qty: ${i.quantity} &nbsp;|&nbsp; ${formatCurrency(i.price)}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-2 flex items-center justify-end gap-3">
+            <span class="text-[10px] text-gray-500 uppercase tracking-widest font-outfit">Total Paid</span>
+            <span class="font-bold text-base text-pink font-display">${formatCurrency(ord.total)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ── WISHLIST TAB RENDERER ──────────────────────────────────────── */
+    function renderWishlistTab() {
+      const store = window.styleHubStore;
+      if (!store) return;
+      const wishlist  = store.getWishlist();
+      const container = document.getElementById("wishlist-cards-grid");
+      if (!container) return;
+
+      // Update stat card
+      const wishlistEl = document.getElementById('stat-count-wishlist');
+      if (wishlistEl) wishlistEl.textContent = String(wishlist.length).padStart(2, '0');
+
+      if (wishlist.length === 0) {
+        container.innerHTML = `<div class="col-span-full acc-empty-state">NOTHING SAVED YET.</div>`;
+        return;
+      }
+
+      container.innerHTML = wishlist.map(p => `
+        <div class="group glass-card hover-lift overflow-hidden flex flex-col justify-between border border-white/10">
+          <div class="relative overflow-hidden h-72 bg-black">
+            <button onclick="removeFromWishlistTab('${p.id}')"
+                    class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/60 text-pink hover:bg-pink hover:text-white transition-colors"
+                    aria-label="Remove from wishlist">
+              <span class="material-symbols-outlined text-base">close</span>
+            </button>
+            <img src="${p.image}" alt="${p.title}"
+                 class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"/>
+          </div>
+          <div class="p-4 flex flex-col justify-between flex-1 bg-[#121214] pink-accent-line">
+            <div>
+              <span class="text-[10px] text-gold uppercase font-outfit font-bold block mb-1">${p.brand}</span>
+              <h4 class="font-display text-sm font-bold text-white mb-2 line-clamp-1">${p.title}</h4>
+              <span class="font-bold text-sm text-white block mb-3 font-outfit">${formatCurrency(p.price)}</span>
+            </div>
+            <button onclick="window.styleHubStore.addToCart('${p.id}', 1); showToast('Added to bag!');"
+                    class="btn-primary w-full py-2.5 text-xs">Add to Bag</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ── WISHLIST REMOVE ────────────────────────────────────────────── */
+    function removeFromWishlistTab(id) {
+      window.styleHubStore.toggleWishlist(id);
+      renderWishlistTab();
+      showToast('Item removed from Wishlist');
+    }
+
+    /* ── SAVED ADDRESSES TAB RENDERER ───────────────────────────────── */
+    function renderAddressesTab() {
+      const store = window.styleHubStore;
+      if (!store) return;
+      const addresses = store.getAddresses ? store.getAddresses() : [];
+      const container = document.getElementById("addresses-cards-grid");
+      if (!container) return;
+
+      // Update stat card
+      const savedAddrEl = document.getElementById('stat-count-saved');
+      if (savedAddrEl) savedAddrEl.textContent = String(addresses.length).padStart(2, '0');
+
+      if (addresses.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full acc-empty-state">
+            <span class="material-symbols-outlined" style="font-size:48px;color:rgba(255,255,255,0.15);display:block;margin-bottom:16px">home_pin</span>
+            No saved addresses found.
+            <br/>
+            <button onclick="openAddressModal()" class="btn-primary inline-flex mt-6" style="margin-top:24px">+ Add First Address</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = addresses.map(addr => `
+        <div class="acc-address-card ${addr.isDefault ? 'acc-address-default' : ''}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="acc-address-badge">${addr.isDefault ? 'Default Shipping' : (addr.label || 'Saved Address')}</span>
+            <div class="flex items-center gap-1">
+              <button onclick="openAddressModal('${addr.id}')"
+                      class="p-1.5 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/10"
+                      title="Edit Address" aria-label="Edit address">
+                <span class="material-symbols-outlined text-base">edit</span>
+              </button>
+              <button onclick="deleteAddressItem('${addr.id}')"
+                      class="p-1.5 text-gray-400 hover:text-red-400 transition-colors rounded-lg hover:bg-red-500/10"
+                      title="Delete Address" aria-label="Delete address">
+                <span class="material-symbols-outlined text-base">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <h4 class="acc-address-name">${addr.fullName || 'Recipient'} <span class="text-xs text-gray-400 font-outfit font-normal">(${addr.label || 'Address'})</span></h4>
+          
+          <p class="acc-address-text font-outfit">
+            ${addr.street}${addr.apt ? ', ' + addr.apt : ''}<br/>
+            ${addr.city}, ${addr.state} ${addr.zip}<br/>
+            ${addr.country || 'United States'}
+          </p>
+
+          <p class="acc-address-phone font-outfit">Phone: ${addr.phone || 'N/A'}</p>
+
+          <div class="acc-address-actions">
+            ${!addr.isDefault ? `
+              <button onclick="setAddressDefault('${addr.id}')"
+                      class="btn-secondary text-xs py-1.5 px-3">
+                Set Default
+              </button>
+            ` : ''}
+            <button onclick="openAddressModal('${addr.id}')"
+                    class="btn-secondary text-xs py-1.5 px-3">
+              Edit
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ── ADDRESS MODAL CONTROLS ─────────────────────────────────────── */
+    function openAddressModal(id = null) {
+      const modal = document.getElementById("address-modal");
+      const overlay = document.getElementById("address-modal-overlay");
+      const card = document.getElementById("address-modal-card");
+      const title = document.getElementById("address-modal-title");
+      const store = window.styleHubStore;
+
+      if (!modal || !overlay || !card) return;
+
+      const idInput = document.getElementById("addr-id");
+      const labelInput = document.getElementById("addr-label");
+      const nameInput = document.getElementById("addr-fullname");
+      const streetInput = document.getElementById("addr-street");
+      const aptInput = document.getElementById("addr-apt");
+      const cityInput = document.getElementById("addr-city");
+      const stateInput = document.getElementById("addr-state");
+      const zipInput = document.getElementById("addr-zip");
+      const countryInput = document.getElementById("addr-country");
+      const phoneInput = document.getElementById("addr-phone");
+      const defaultInput = document.getElementById("addr-default");
+
+      if (id && store) {
+        // Edit Mode
+        const addr = store.getAddressById(id);
+        if (addr) {
+          title.textContent = "EDIT ADDRESS";
+          idInput.value = addr.id;
+          labelInput.value = addr.label || "";
+          nameInput.value = addr.fullName || "";
+          streetInput.value = addr.street || "";
+          aptInput.value = addr.apt || "";
+          cityInput.value = addr.city || "";
+          stateInput.value = addr.state || "";
+          zipInput.value = addr.zip || "";
+          countryInput.value = addr.country || "United States";
+          phoneInput.value = addr.phone || "";
+          defaultInput.checked = Boolean(addr.isDefault);
+        }
+      } else {
+        // Add Mode
+        title.textContent = "ADD NEW ADDRESS";
+        idInput.value = "";
+        labelInput.value = "";
+        nameInput.value = store && store.user ? store.user.name : "Sophia Sterling";
+        streetInput.value = "";
+        aptInput.value = "";
+        cityInput.value = "";
+        stateInput.value = "";
+        zipInput.value = "";
+        countryInput.value = "United States";
+        phoneInput.value = store && store.user ? store.user.phone : "+1 (555) 234-5678";
+        defaultInput.checked = store ? (store.getAddresses().length === 0) : false;
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      setTimeout(() => {
+        overlay.classList.remove("opacity-0");
+        overlay.classList.add("opacity-100");
+        card.classList.remove("opacity-0", "scale-95");
+        card.classList.add("opacity-100", "scale-100");
+      }, 10);
+    }
+
+    function closeAddressModal() {
+      const modal = document.getElementById("address-modal");
+      const overlay = document.getElementById("address-modal-overlay");
+      const card = document.getElementById("address-modal-card");
+
+      if (!modal || !overlay || !card) return;
+
+      overlay.classList.remove("opacity-100");
+      overlay.classList.add("opacity-0");
+      card.classList.remove("opacity-100", "scale-100");
+      card.classList.add("opacity-0", "scale-95");
+
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }, 300);
+    }
+
+    function handleAddressSubmit(event) {
+      event.preventDefault();
+      const store = window.styleHubStore;
+      if (!store) return;
+
+      const id = document.getElementById("addr-id").value.trim();
+      const label = document.getElementById("addr-label").value.trim();
+      const fullName = document.getElementById("addr-fullname").value.trim();
+      const street = document.getElementById("addr-street").value.trim();
+      const apt = document.getElementById("addr-apt").value.trim();
+      const city = document.getElementById("addr-city").value.trim();
+      const state = document.getElementById("addr-state").value.trim();
+      const zip = document.getElementById("addr-zip").value.trim();
+      const country = document.getElementById("addr-country").value;
+      const phone = document.getElementById("addr-phone").value.trim();
+      const isDefault = document.getElementById("addr-default").checked;
+
+      const addressData = {
+        label,
+        fullName,
+        street,
+        apt,
+        city,
+        state,
+        zip,
+        country,
+        phone,
+        isDefault
+      };
+
+      if (id) {
+        store.updateAddress(id, addressData);
+        showToast("Address updated successfully!");
+      } else {
+        store.addAddress(addressData);
+        showToast("New address added successfully!");
+      }
+
+      closeAddressModal();
+      renderAddressesTab();
+      renderStatCards();
+    }
+
+    function setAddressDefault(id) {
+      const store = window.styleHubStore;
+      if (!store) return;
+      store.setDefaultAddress(id);
+      renderAddressesTab();
+      showToast("Default shipping address updated!");
+    }
+
+    function deleteAddressItem(id) {
+      const store = window.styleHubStore;
+      if (!store) return;
+      const addr = store.getAddressById(id);
+      const name = addr ? addr.label : "Address";
+      store.deleteAddress(id);
+      renderAddressesTab();
+      renderStatCards();
+      showToast(`${name} deleted.`);
+    }
+  </script>
+</body>
+</html>

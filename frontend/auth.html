@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleHub | Sign In &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pink": "#E91E63",
+            "soft-pink": "#FF4F91",
+            "gold": "#D4AF37"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#050505] text-[#F5F5F5] font-body antialiased min-h-screen flex flex-col justify-between overflow-x-hidden relative neu-container">
+
+  <!-- High-End Luxury Fashion Editorial Background -->
+  <div class="login-editorial-bg" aria-hidden="true">
+    <!-- Cinematic High-Fashion Photography Layer -->
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&auto=format&fit=crop&q=80" alt="Atelier Fashion" class="login-backdrop-img"/>
+    
+    <!-- Deep Vignette & Dark Luxury Radial Overlay -->
+    <div class="login-vignette-overlay"></div>
+    
+    <!-- Ambient Light Orbs -->
+    <div class="login-ambient-orb-1"></div>
+    <div class="login-ambient-orb-2"></div>
+    <div class="login-ambient-orb-center"></div>
+    
+    <!-- Floating Transparent Typography Watermarks -->
+    <div class="login-editorial-watermark-1">HAUTE COUTURE</div>
+    <div class="login-editorial-watermark-2">ATELIER</div>
+  </div>
+
+  <!-- Desktop Header Bar -->
+  <header class="glass-nav flex justify-between items-center w-full px-8 md:px-12 py-5 z-50">
+    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
+      <!-- Theme Switcher Button -->
+      <button id="themeToggleBtn" onclick="toggleNeumorphicTheme()" class="px-3 py-1.5 rounded-full border border-white/20 text-xs font-medium hover:border-pink hover:text-pink transition-all flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm" id="themeIcon">dark_mode</span> <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Neumorphic Login Container -->
+  <main class="flex-1 flex items-center justify-center py-10 px-4 relative z-20">
+    <div class="login-wrapper">
+      <div class="flip-scene" id="flipScene">
+        <div class="flip-card">
+
+          <!-- FRONT — SIGN IN -->
+          <div class="glass-circle front">
+            <form class="login-form" id="signinForm" onsubmit="handleLoginSubmit(event)">
+              <h1>Welcome Back</h1>
+              <div class="subtitle">Sign in to your Atelier account</div>
+
+              <div class="neu-input-box">
+                <i class="fa-solid fa-user input-icon" id="signinUserIcon"></i>
+                <input type="text" id="signinUserInput" placeholder="Username or Email" autocomplete="username" required oninput="validateRealtimeInput(this, 'signinUserIcon')">
+              </div>
+
+              <div class="neu-input-box">
+                <i class="fa-solid fa-lock input-icon" id="signinPwdIcon"></i>
+                <input type="password" id="signinPwd" placeholder="Password" autocomplete="current-password" required oninput="validateRealtimePwd(this, 'signinPwdIcon')">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('signinPwd', this)"></i>
+              </div>
+
+              <div class="forgot-row">
+                <div class="remember-group" id="rememberContainer">
+                  <div class="neu-switch on" id="rememberSwitch"></div>
+                  <span>Remember me</span>
+                </div>
+                <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="neu-btn">SIGN IN TO ACCOUNT</button>
+
+              <div class="signup-text">Don't have an account? <a id="toSignup">Register</a></div>
+            </form>
+          </div>
+
+          <!-- BACK — CREATE ACCOUNT -->
+          <div class="glass-circle back">
+            <form class="login-form" id="registerForm" onsubmit="handleSignupSubmit(event)">
+              <h1>Register</h1>
+              <div class="subtitle" style="margin-bottom: 16px;">Create your personal account</div>
+
+              <div class="neu-input-box" style="margin-bottom: 12px;">
+                <i class="fa-solid fa-user input-icon" id="registerNameIcon"></i>
+                <input type="text" id="registerNameInput" placeholder="Full Name" autocomplete="name" required oninput="validateRealtimeInput(this, 'registerNameIcon')">
+              </div>
+
+              <div class="neu-input-box" style="margin-bottom: 12px;">
+                <i class="fa-solid fa-envelope input-icon" id="registerEmailIcon"></i>
+                <input type="email" id="registerEmailInput" placeholder="Email Address" autocomplete="email" required oninput="validateRealtimeEmail(this, 'registerEmailIcon')">
+              </div>
+
+              <div class="neu-input-box" style="margin-bottom: 12px;">
+                <i class="fa-solid fa-lock input-icon" id="registerPwdIcon"></i>
+                <input type="password" id="registerPwd" placeholder="Create Password" autocomplete="new-password" required oninput="validateRealtimePwd(this, 'registerPwdIcon')">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('registerPwd', this)"></i>
+              </div>
+
+              <div class="neu-input-box" style="margin-bottom: 18px;">
+                <i class="fa-solid fa-shield-halved input-icon" id="registerConfirmPwdIcon"></i>
+                <input type="password" id="registerConfirmPwd" placeholder="Confirm Password" autocomplete="new-password" required oninput="validateRealtimeConfirmPwd(this, 'registerPwd', 'registerConfirmPwdIcon')">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('registerConfirmPwd', this)"></i>
+              </div>
+
+              <button type="submit" class="neu-btn">CREATE ACCOUNT</button>
+
+              <div class="signup-text" style="margin-top: 14px;">Already have an account? <a id="toLogin">Sign in</a></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-6 text-center text-xs text-gray-500 font-outfit border-t border-white/10 relative z-20">
+    &copy; 2026 StyleHub. By signing in, you agree to StyleHub Terms & Conditions.
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="toast-msg">Notification message</div>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Remember me toggle
+    const rememberSwitch = document.getElementById('rememberSwitch');
+    document.getElementById('rememberContainer').addEventListener('click', function () {
+      rememberSwitch.classList.toggle('on');
+    });
+
+    // Flip card transition
+    const scene = document.getElementById('flipScene');
+    document.getElementById('toSignup').addEventListener('click', function () {
+      scene.classList.add('flipped');
+    });
+    document.getElementById('toLogin').addEventListener('click', function () {
+      scene.classList.remove('flipped');
+    });
+
+    // Password Eye Toggle
+    function togglePasswordVisibility(inputId, icon) {
+      const pwdInput = document.getElementById(inputId);
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        pwdInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // Toggle Neumorphic Light / Dark Mode
+    function toggleNeumorphicTheme() {
+      const container = document.body;
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      
+      container.classList.toggle('theme-light');
+      if (container.classList.contains('theme-light')) {
+        container.style.backgroundColor = '#e8e8e8';
+        themeIcon.textContent = 'light_mode';
+        themeLabel.textContent = 'Light Mode';
+      } else {
+        container.style.backgroundColor = '#050505';
+        themeIcon.textContent = 'dark_mode';
+        themeLabel.textContent = 'Dark Mode';
+      }
+    }
+
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Realtime Input Validation Helpers
+    function validateRealtimeInput(input, iconId) {
+      const icon = document.getElementById(iconId);
+      if (!icon) return;
+      if (input.value.trim().length >= 2) {
+        icon.style.color = '#E91E63';
+      } else {
+        icon.style.color = '';
+      }
+    }
+
+    function validateRealtimeEmail(input, iconId) {
+      const icon = document.getElementById(iconId);
+      if (!icon) return;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailRegex.test(input.value.trim())) {
+        icon.style.color = '#E91E63';
+      } else {
+        icon.style.color = '';
+      }
+    }
+
+    function validateRealtimePwd(input, iconId) {
+      const icon = document.getElementById(iconId);
+      if (!icon) return;
+      if (input.value.length >= 6) {
+        icon.style.color = '#E91E63';
+      } else {
+        icon.style.color = '';
+      }
+      // Also re-validate confirm password if already typed
+      const confirmInput = document.getElementById('registerConfirmPwd') || document.getElementById('signupConfirmPwd');
+      const confirmIconId = confirmInput ? (confirmInput.id === 'registerConfirmPwd' ? 'registerConfirmPwdIcon' : 'signupConfirmPwdIcon') : null;
+      if (confirmInput && confirmIconId && confirmInput.value) {
+        validateRealtimeConfirmPwd(confirmInput, input.id, confirmIconId);
+      }
+    }
+
+    function validateRealtimeConfirmPwd(input, originalPwdId, iconId) {
+      const icon = document.getElementById(iconId);
+      const origPwd = document.getElementById(originalPwdId);
+      if (!icon || !origPwd) return;
+      if (input.value.length >= 6 && input.value === origPwd.value) {
+        icon.style.color = '#22c55e'; // Green on match
+      } else if (input.value.length > 0 && input.value !== origPwd.value) {
+        icon.style.color = '#ef4444'; // Red on mismatch
+      } else {
+        icon.style.color = '';
+      }
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const userInput = document.getElementById('signinUserInput').value.trim();
+      if (userInput) {
+        showToast(`Reset instructions sent to ${userInput}!`);
+      } else {
+        showToast('Please enter your email or username first!');
+      }
+    }
+
+    // Realtime Login Submission
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('signinUserInput').value.trim();
+      const password = document.getElementById('signinPwd').value;
+
+      if (!username || !password) {
+        showToast('Please fill in all required fields.');
+        return;
+      }
+
+      const userDisplayName = username.includes('@') ? username.split('@')[0] : username;
+      const userObj = {
+        name: userDisplayName.charAt(0).toUpperCase() + userDisplayName.slice(1),
+        email: username.includes('@') ? username : `${username}@example.com`,
+        loggedIn: true,
+        loginTime: new Date().toISOString()
+      };
+      sessionStorage.setItem('stylehub_authenticated', 'true');
+      localStorage.setItem('stylehub_user', JSON.stringify(userObj));
+
+      showToast(`Welcome back, ${userObj.name}! Redirecting to Home...`);
+      setTimeout(() => {
+        document.body.style.transition = "opacity 0.4s ease";
+        document.body.style.opacity = "0";
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 300);
+      }, 900);
+    }
+
+    // Realtime Sign Up Submission
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('registerNameInput').value.trim();
+      const email = document.getElementById('registerEmailInput').value.trim();
+      const password = document.getElementById('registerPwd').value;
+      const confirmPwd = document.getElementById('registerConfirmPwd') ? document.getElementById('registerConfirmPwd').value : password;
+
+      if (!name || !email || !password || !confirmPwd) {
+        showToast('Please complete all registration fields.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showToast('Password must be at least 6 characters.');
+        return;
+      }
+
+      if (password !== confirmPwd) {
+        showToast('Passwords do not match. Please re-check.');
+        const confirmInput = document.getElementById('registerConfirmPwd');
+        if (confirmInput) confirmInput.focus();
+        return;
+      }
+
+      const userObj = {
+        name: name,
+        email: email,
+        loggedIn: true,
+        registrationTime: new Date().toISOString()
+      };
+      sessionStorage.setItem('stylehub_authenticated', 'true');
+      localStorage.setItem('stylehub_user', JSON.stringify(userObj));
+
+      showToast(`Welcome to StyleHub, ${name}! Redirecting to Home...`);
+      setTimeout(() => {
+        document.body.style.transition = "opacity 0.4s ease";
+        document.body.style.opacity = "0";
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 300);
+      }, 900);
+    }
+  </script>
+
+</body>
+</html>

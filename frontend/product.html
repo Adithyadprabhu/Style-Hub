@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleHub | Product Piece Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pink": "#E91E63",
+            "soft-pink": "#FF4F91",
+            "gold": "#D4AF37"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Desktop Glass Floating Navbar -->
+  <header class="glass-nav glass-nav-sticky hidden md:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
+    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <nav class="flex space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=women">WOMEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=men">MEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=kids">KIDS</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW</a>
+
+    </nav>
+    
+    <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
+      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">search</span> SEARCH
+      </button>
+      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center">
+        <span class="material-symbols-outlined text-lg">favorite</span>
+        <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1" title="My Account">
+        <span class="material-symbols-outlined text-lg">account_circle</span>
+      </a>
+      <button class="btn-open-cart hover:text-white transition-colors relative flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Header Bar -->
+  <div class="flex md:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
+    <button class="p-2 text-white" id="open-mobile-nav">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
+    <div class="flex items-center space-x-2">
+      <button class="btn-open-search p-2 text-white">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="account.html" class="p-2 text-white hover:text-pink transition-colors" title="My Account">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+      <button class="btn-open-cart p-2 text-white relative">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Details Content -->
+  <main class="flex-grow w-full max-w-7xl mx-auto px-6 md:px-12 py-10">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex text-gray-400 mb-6 text-xs font-outfit uppercase tracking-widest space-x-2 items-center">
+      <a href="index.html" class="hover:text-white transition-colors">Home</a>
+      <span>/</span>
+      <a id="p-breadcrumb-cat" href="collection.html" class="hover:text-white transition-colors">Collection</a>
+      <span>/</span>
+      <span id="p-subcat" class="hover:text-white">Dresses</span>
+      <span>/</span>
+      <span id="p-breadcrumb-title" class="text-white font-bold">Midnight Silk Evening Gown</span>
+    </nav>
+
+    <!-- Product Split View -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 mb-16">
+      
+      <!-- Gallery Column -->
+      <div class="md:col-span-7 flex flex-col-reverse md:flex-row gap-4 h-auto md:h-[650px]">
+        <!-- Thumbnails -->
+        <div id="p-gallery-thumbs" class="flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto no-scrollbar md:w-24 shrink-0">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Main Display Image -->
+        <div class="flex-grow rounded-2xl overflow-hidden bg-black border border-white/10 relative h-[450px] md:h-full group">
+          <span id="p-badge" class="absolute top-4 left-4 z-10 bg-pink text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">Limited Edition</span>
+          <img id="p-main-img" src="" alt="Product Image" class="w-full h-full object-cover transition-all duration-500 opacity-90 group-hover:scale-105"/>
+        </div>
+      </div>
+
+      <!-- Info Column -->
+      <div class="md:col-span-5 flex flex-col justify-between glass-card p-6 md:p-8 border border-white/10">
+        <div>
+          <span id="p-brand" class="text-xs font-outfit uppercase font-bold tracking-widest text-gold block mb-2">Maison Élégance</span>
+          <h1 id="p-title" class="reveal-word-mask font-display text-3xl md:text-4xl font-bold text-white mb-3">Midnight Silk Evening Gown</h1>
+
+          <!-- Reviews -->
+          <div class="flex items-center space-x-2 text-sm text-gray-400 mb-4 font-outfit">
+            <div class="flex text-gold">
+              <span class="material-symbols-outlined text-lg icon-fill">star</span>
+              <span class="material-symbols-outlined text-lg icon-fill">star</span>
+              <span class="material-symbols-outlined text-lg icon-fill">star</span>
+              <span class="material-symbols-outlined text-lg icon-fill">star</span>
+              <span class="material-symbols-outlined text-lg">star_half</span>
+            </div>
+            <span id="p-reviews" class="text-xs font-semibold underline cursor-pointer hover:text-white">(42 Reviews)</span>
+          </div>
+
+          <!-- Real-Time Live Activity Banner -->
+          <div class="flex items-center space-x-2 bg-pink/10 border border-pink/30 rounded-full px-3.5 py-1.5 w-fit mb-4 font-outfit">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-pink"></span>
+            </span>
+            <span class="text-[11px] font-bold text-white tracking-wide uppercase"><span id="live-viewers-count">18</span> people viewing right now</span>
+          </div>
+
+          <!-- Pricing -->
+          <div class="flex items-baseline space-x-4 mb-6 font-outfit">
+            <span id="p-price" class="font-bold text-2xl text-white">$1,250</span>
+            <span id="p-orig-price" class="line-through text-base text-gray-500">$1,500</span>
+            <span id="p-discount" class="text-xs font-bold uppercase tracking-widest text-pink bg-pink/20 border border-pink/40 px-2.5 py-1 rounded-full">15% Off</span>
+          </div>
+
+          <!-- Color Swatches (populated via JS) -->
+          <div id="color-section" class="mb-4"></div>
+
+          <!-- Size Buttons -->
+          <div class="mb-6 font-outfit">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs uppercase font-bold tracking-widest text-white">Size: <span id="selected-size-name" class="font-semibold text-pink">M</span></span>
+              <button onclick="showToast('Size Guide: Fits true to European sizing.')" class="text-xs text-gray-400 underline hover:text-white">Size Guide</button>
+            </div>
+            <div id="size-buttons" class="grid grid-cols-5 gap-2">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Quantity Controller -->
+          <div class="mb-8 font-outfit">
+            <span class="text-xs uppercase font-bold tracking-widest text-white block mb-3">Quantity</span>
+            <div class="flex items-center border border-white/20 rounded-full w-36 bg-black">
+              <button id="qty-minus" class="px-3 py-2 text-gray-400 hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-sm">remove</span>
+              </button>
+              <input id="qty-input" type="text" readonly value="1" class="w-full text-center border-none focus:ring-0 text-sm font-semibold p-0 bg-transparent text-white"/>
+              <button id="qty-plus" class="px-3 py-2 text-gray-400 hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-sm">add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="space-y-3 pt-4 border-t border-white/10 font-outfit">
+          <button id="btn-add-bag" class="btn-primary w-full py-4 text-xs font-bold uppercase tracking-widest">Add to Shopping Bag</button>
+          <button id="btn-add-wishlist" class="btn-secondary w-full py-4 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">favorite</span> <span id="wish-btn-text">Save to Wishlist</span>
+          </button>
+        </div>
+
+        <!-- Accordions -->
+        <div class="mt-8 border-t border-white/10 divide-y divide-white/10 text-sm font-outfit">
+          <details class="py-4 cursor-pointer group" open>
+            <summary class="font-bold text-xs uppercase tracking-widest text-white flex justify-between items-center list-none">
+              Description <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <p id="p-description" class="text-gray-400 mt-3 text-xs leading-relaxed font-body">
+              Crafted from 100% pure Mulberry silk, this gown embodies fluid minimalism.
+            </p>
+          </details>
+
+          <details class="py-4 cursor-pointer group">
+            <summary class="font-bold text-xs uppercase tracking-widest text-white flex justify-between items-center list-none">
+              Fabric & Care <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <ul id="p-details-list" class="text-gray-400 mt-3 text-xs space-y-1 list-disc list-inside font-body">
+              <li>100% Pure Mulberry Silk</li>
+              <li>Concealed back zip closure</li>
+              <li>Dry clean only</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <section class="py-12 border-t border-white/10">
+      <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-8">You May Also Like</h2>
+      <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto">
+    <div class="px-6 md:px-12 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
+      <p>© 2026 StyleHub. All rights reserved.</p>
+      <div class="mt-4 md:mt-0 flex space-x-6">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="collection.html" class="hover:text-white">Women</a>
+        <a href="couture.html" class="hover:text-white">Haute Couture</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedColor = "";
+    let selectedSize = "M";
+    let quantity = 1;
+
+    // Expose selectColor globally for color swatch onclick
+    function selectColor(colorName, imgUrl, btn) {
+      selectedColor = colorName;
+      if (imgUrl) {
+        const mainImg = document.getElementById("p-main-img");
+        if (mainImg) {
+          mainImg.style.opacity = 0;
+          setTimeout(() => { mainImg.src = imgUrl; mainImg.style.opacity = 0.9; }, 120);
+        }
+      }
+      document.querySelectorAll(".color-swatch-btn").forEach(b => b.classList.remove("ring-2", "ring-pink", "ring-offset-2", "ring-offset-black"));
+      if (btn) btn.classList.add("ring-2", "ring-pink", "ring-offset-2", "ring-offset-black");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initProductPage();
+    });
+
+    function initProductPage() {
+      const store = window.styleHubStore;
+      if (!store) {
+        setTimeout(initProductPage, 50);
+        return;
+      }
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get("id") || "prod-1";
+      currentProduct = store.getProductById(prodId);
+
+      if (!currentProduct) return;
+
+      document.getElementById("p-subcat").textContent = currentProduct.subCategory;
+      document.getElementById("p-breadcrumb-title").textContent = currentProduct.title;
+
+      // Fix breadcrumb category link dynamically
+      const catLinkEl = document.getElementById("p-breadcrumb-cat");
+      if (catLinkEl) {
+        const catMap = { women: "Women", men: "Men", kids: "Kids" };
+        catLinkEl.textContent = catMap[currentProduct.category] || "Collection";
+        catLinkEl.href = `collection.html?category=${currentProduct.category}`;
+      }
+      document.title = `StyleHub | ${currentProduct.title}`;
+      document.getElementById("p-brand").textContent = currentProduct.brand;
+      const titleEl = document.getElementById("p-title");
+      if (titleEl) {
+        titleEl.dataset.rawText = currentProduct.title;
+        titleEl.textContent = currentProduct.title;
+      }
+      if (window.initRevealAnimations) {
+        window.initRevealAnimations();
+      }
+      document.getElementById("p-reviews").textContent = `(${currentProduct.reviewsCount} Reviews)`;
+      document.getElementById("p-price").textContent = formatCurrency(currentProduct.price);
+
+      // Realtime live activity ticker
+      const initialViewers = Math.floor(Math.random() * 12) + 12;
+      const countEl = document.getElementById("live-viewers-count");
+      if (countEl) countEl.textContent = initialViewers;
+
+      setInterval(() => {
+        if (countEl) {
+          const current = parseInt(countEl.textContent) || 16;
+          const delta = Math.floor(Math.random() * 5) - 2;
+          countEl.textContent = Math.max(7, current + delta);
+        }
+      }, 4000);
+
+      if (currentProduct.originalPrice) {
+        document.getElementById("p-orig-price").textContent = formatCurrency(currentProduct.originalPrice);
+      } else {
+        document.getElementById("p-orig-price").style.display = "none";
+      }
+
+      if (currentProduct.discount) {
+        document.getElementById("p-discount").textContent = currentProduct.discount;
+      } else {
+        document.getElementById("p-discount").style.display = "none";
+      }
+
+      document.getElementById("p-description").textContent = currentProduct.description;
+
+      if (currentProduct.details) {
+        document.getElementById("p-details-list").innerHTML = currentProduct.details
+          .map(d => `<li>${d}</li>`)
+          .join('');
+      }
+
+      const mainImg = document.getElementById("p-main-img");
+      mainImg.src = currentProduct.image;
+
+      const gallery = currentProduct.gallery && currentProduct.gallery.length > 0 ? currentProduct.gallery : [currentProduct.image];
+      const thumbsContainer = document.getElementById("p-gallery-thumbs");
+      thumbsContainer.innerHTML = gallery.map((img, idx) => `
+        <div onclick="setMainImage('${img}', this)" class="w-20 h-24 md:w-full md:h-28 rounded-xl bg-black overflow-hidden shrink-0 cursor-pointer border-2 ${idx === 0 ? 'border-pink' : 'border-white/10'} transition-colors">
+          <img src="${img}" alt="Thumbnail ${idx}" class="w-full h-full object-cover opacity-80 hover:opacity-100"/>
+        </div>
+      `).join('');
+
+      // Initialize colors
+      if (currentProduct.colors && currentProduct.colors.length > 0) {
+        selectedColor = currentProduct.colors[0].name;
+        const colorSection = document.getElementById("color-section");
+        if (colorSection) {
+          colorSection.innerHTML = `
+            <div class="mb-4 font-outfit">
+              <span class="text-xs uppercase font-bold tracking-widest text-white block mb-2">Color: <span id="selected-color-name" class="text-pink">${selectedColor}</span></span>
+              <div class="flex flex-wrap gap-2">
+                ${currentProduct.colors.map((c, idx) => `
+                  <button onclick="selectColor('${c.name.replace(/'/g, "\\'")}',${ c.image ? `'${c.image}'` : 'null'},this)" class="color-swatch-btn w-7 h-7 rounded-full border-2 border-white/20 transition-all ${idx === 0 ? 'ring-2 ring-pink ring-offset-2 ring-offset-black' : ''}" style="background-color:${c.hex}" title="${c.name}" aria-label="Color: ${c.name}"></button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (currentProduct.sizes && currentProduct.sizes.length > 0) {
+        selectedSize = currentProduct.sizes[0];
+        document.getElementById("selected-size-name").textContent = selectedSize;
+        document.getElementById("size-buttons").innerHTML = currentProduct.sizes.map((s, idx) => `
+          <button onclick="selectSize('${s}', this)" class="size-btn ${idx === 0 ? 'size-btn-active' : ''}">${s}</button>
+        `).join('');
+      }
+
+      const qtyInput = document.getElementById("qty-input");
+      document.getElementById("qty-minus").addEventListener("click", () => {
+        if (quantity > 1) {
+          quantity--;
+          qtyInput.value = quantity;
+        }
+      });
+      document.getElementById("qty-plus").addEventListener("click", () => {
+        quantity++;
+        qtyInput.value = quantity;
+      });
+
+      document.getElementById("btn-add-bag").addEventListener("click", (e) => {
+        store.addToCart(currentProduct.id, quantity, selectedColor, selectedSize);
+        triggerFlyToCart(currentProduct.image, e);
+        showToast(`Added ${quantity} x ${currentProduct.title} to bag!`);
+      });
+
+      const wishBtnText = document.getElementById("wish-btn-text");
+      const updateWishBtn = () => {
+        if (store.isInWishlist(currentProduct.id)) {
+          wishBtnText.textContent = "Saved to Wishlist";
+        } else {
+          wishBtnText.textContent = "Save to Wishlist";
+        }
+      };
+      updateWishBtn();
+
+      document.getElementById("btn-add-wishlist").addEventListener("click", (e) => {
+        triggerHeartBurst(e);
+        const added = store.toggleWishlist(currentProduct.id);
+        updateWishBtn();
+        showToast(added ? "Saved to Wishlist" : "Removed from Wishlist");
+      });
+
+      renderRelatedProducts();
+    }
+
+    function setMainImage(imgUrl, el) {
+      const mainImg = document.getElementById("p-main-img");
+      mainImg.style.opacity = 0;
+      setTimeout(() => {
+        mainImg.src = imgUrl;
+        mainImg.style.opacity = 0.9;
+      }, 150);
+
+      document.querySelectorAll("#p-gallery-thumbs > div").forEach(div => {
+        div.classList.remove("border-pink");
+        div.classList.add("border-white/10");
+      });
+      if (el) {
+        el.classList.remove("border-white/10");
+        el.classList.add("border-pink");
+      }
+    }
+
+    function selectSize(sizeName, btn) {
+      selectedSize = sizeName;
+      document.getElementById("selected-size-name").textContent = sizeName;
+      document.querySelectorAll("#size-buttons .size-btn").forEach(b => {
+        b.classList.remove("size-btn-active");
+      });
+      btn.classList.add("size-btn-active");
+    }
+
+    function renderRelatedProducts() {
+      const store = window.styleHubStore;
+      if (!store) return;
+      const related = store.getProducts().filter(p => p.id !== currentProduct.id).slice(0, 4);
+      const grid = document.getElementById("related-products-grid");
+      if (!grid) return;
+
+      grid.innerHTML = related.map(p => `
+        <div class="group glass-card hover-lift overflow-hidden flex flex-col justify-between border border-white/10">
+          <div class="relative overflow-hidden h-72 bg-black">
+            <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"/>
+          </div>
+          <div class="p-4 flex flex-col justify-between flex-1 bg-[#121214] pink-accent-line">
+            <div>
+              <span class="text-[10px] text-[#D4AF37] font-outfit uppercase font-bold block mb-1">${p.brand}</span>
+              <a href="product.html?id=${p.id}" class="font-display text-sm font-bold text-white hover:text-pink transition-colors line-clamp-1 block mb-2">${p.title}</a>
+              <span class="font-bold text-sm text-white block mb-3 font-outfit">${formatCurrency(p.price)}</span>
+            </div>
+            <a href="product.html?id=${p.id}" class="btn-secondary w-full py-2 text-xs text-center block">View Piece</a>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

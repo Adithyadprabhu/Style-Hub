@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleHub | Haute Couture Atelier Editorial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pink": "#E91E63",
+            "soft-pink": "#FF4F91",
+            "gold": "#D4AF37"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Desktop Glass Floating Navbar -->
+  <header class="glass-nav glass-nav-sticky hidden md:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
+    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <nav class="flex space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=women">WOMEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=men">MEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=kids">KIDS</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW</a>
+      <a class="text-white border-b border-pink pb-1" href="couture.html">HAUTE COUTURE</a>
+    </nav>
+    
+    <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
+      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">search</span> SEARCH
+      </button>
+      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center">
+        <span class="material-symbols-outlined text-lg">favorite</span>
+        <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1" title="My Account">
+        <span class="material-symbols-outlined text-lg">account_circle</span>
+      </a>
+      <button class="btn-open-cart hover:text-white transition-colors relative flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Header Bar -->
+  <div class="flex md:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
+    <button class="p-2 text-white" id="open-mobile-nav">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
+    <div class="flex items-center space-x-2">
+      <button class="btn-open-search p-2 text-white">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="account.html" class="p-2 text-white hover:text-pink transition-colors" title="My Account">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+      <button class="btn-open-cart p-2 text-white relative">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Haute Couture Editorial Content -->
+  <main class="flex-grow">
+    
+    <!-- Hero Banner -->
+    <section class="relative w-full h-[85vh] min-h-[600px] bg-black text-white flex items-center justify-center overflow-hidden">
+      <video autoplay muted playsinline loop class="absolute inset-0 w-full h-full object-cover opacity-50">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-blooming-flower-timelapse-4054-large.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"></div>
+      
+      <div class="relative z-10 max-w-4xl text-center px-6">
+        <span class="text-xs uppercase font-outfit tracking-[0.35em] text-gold font-bold mb-4 block">PARIS & MILAN SALON</span>
+        <h1 class="reveal-word-mask font-display text-4xl md:text-7xl font-bold leading-tight mb-6">HAUTE COUTURE<br/><span class="italic font-normal">Artistry in Motion</span></h1>
+        <p class="text-sm md:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed mb-10 font-body">
+          Bespoke high fashion tailored to your exact silhouette. Experience hand-draped silks and precision Italian tailoring.
+        </p>
+        <button onclick="openConsultationModal()" class="hero-btn btn-primary">
+          <span>REQUEST PRIVATE APPOINTMENT</span>
+          <span class="pink-status-dot"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Atelier Heritage -->
+    <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <span class="text-xs uppercase font-outfit font-bold tracking-widest text-gold">OUR HERITAGE</span>
+        <h2 class="reveal-word-mask font-display text-4xl md:text-6xl font-bold text-white leading-tight">Mastery of Form &amp; Fabric</h2>
+        <p class="text-sm text-gray-400 leading-relaxed font-body">
+          Over 400 hours of hand-embroidery and drape engineering go into each piece created within our Milanese atelier. We source exclusively pure Mulberry silk chiffons and Mongolian cashmeres.
+        </p>
+        <div class="pt-6 grid grid-cols-2 gap-6 border-t border-white/10 font-outfit">
+          <div>
+            <h4 class="font-display text-4xl font-bold text-pink">400+</h4>
+            <p class="text-xs text-gray-400 mt-1">Hours per Couture Piece</p>
+          </div>
+          <div>
+            <h4 class="font-display text-4xl font-bold text-pink">100%</h4>
+            <p class="text-xs text-gray-400 mt-1">Organic Mulberry Silk</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd3-hBe8Oi03uzxdCPjfcc2e251z-2JKP83X-TIHZz2VgmvaUfQcVh0KeE06T6FotjDp-jwceuRBulE_vUnyYkaPGKnid6ynZqugG4QAhX3srkqNNgdMjL0Td6AzIiLn-JqRuxxGiJzET4C6Kina3JIRVuo7EKX9LlEAF0KgfdFkm466TshlmpieUUvxxfVYYUTgGG-lMQ2rPjzr2jc1lhhSJNxUui0JQv-heGldobwJr4kw7-l50J" alt="Atelier Detail 1" class="rounded-2xl border border-white/10 shadow-xl h-72 w-full object-cover opacity-85 hover:scale-105 transition-transform duration-700"/>
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmsqbqTKVvxNaAi5J1rIM29_hOF_3v447Cne_6FnNAiLJBTsygBXvTbPVNCwjFe1rCgE8uIWL6o1TfxUATiqBuFV93aYKe-IlHK2_8McxsSWXilYyHSacaVBeIN1ypBl5nsEXfAdpHNZpMWwPuMld3jY2ipsxtu4ErTIrfdrF3Hx5wuNBGWRtkWudhOPgMKI70G6yOj-LbvFiGi5hfF9be6SBWFPIPy102FKR1pjkYNJs9RLs00uGt" alt="Atelier Detail 2" class="rounded-2xl border border-white/10 shadow-xl h-72 w-full object-cover mt-8 opacity-85 hover:scale-105 transition-transform duration-700"/>
+      </div>
+    </section>
+
+    <!-- Runway Gallery -->
+    <section class="py-24 bg-[#0D0D0F] px-6 md:px-12 border-t border-b border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <span class="text-xs uppercase font-outfit tracking-[0.3em] text-gold font-bold block mb-2">LOOKBOOK 2026</span>
+          <h2 class="font-display text-4xl md:text-6xl font-bold text-white">THE PARIS RUNWAY COLLECTION</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="group relative rounded-2xl overflow-hidden glass-card hover-lift h-[500px] border border-white/10">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkN59keeihkLU0mbCRhWwTx6Yf4Y_B-Ko3IlNiExB_D57hkHEFCoIFdrhezbOQ3W_I-wyZl2BBlrWHxKEsjpZRfU98KIYcLeJEFz7tHh_2riXWUzAqdvUVIPK49Vc-HaY753D2opuH_n9weP48lwBBfq_D1IT8aJjrr2uGXfVM7VT1joIo90B3bNx9n05H-j4DZY5lydj42Pc7bDecNQFGFyI__l8xO908Uf1T6Bmoxsb62RA8ibPY" alt="Look 1" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <span class="text-[10px] text-gold uppercase font-outfit font-bold block mb-1">LOOK 01</span>
+              <h3 class="font-display text-2xl text-white font-bold mb-1">Midnight Silk Evening Gown</h3>
+              <p class="text-xs text-gray-300 font-body">Draped Mulberry Silk with hand-pleated back</p>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl overflow-hidden glass-card hover-lift h-[500px] border border-white/10">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9xZgEyU2VhWrJUfI2y6NSwMertRpN9GQbyT10lToupCmmg4OvRMv2eAAA0QtUexWlubgIF3F_WJsmFEZdsqLJdaQv8j8KohsUHBELq0EAv6MaON6pm3En3h6quM3pc9a4bzXMOO2AkH2FwFyOWAy1LpDuXVSIbvGACW3mOTmPc6QBnDDIOHyWt6Yi4h_6IzrpqaCDeeH90VsMRhhEpvwlaoEeODnGQ8AZjcA6Xh-R1O3QrkWd7CsV" alt="Look 2" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <span class="text-[10px] text-gold uppercase font-outfit font-bold block mb-1">LOOK 02</span>
+              <h3 class="font-display text-2xl text-white font-bold mb-1">Linen Double-Breasted Trench</h3>
+              <p class="text-xs text-gray-300 font-body">Heavy organic linen with horn buttons</p>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl overflow-hidden glass-card hover-lift h-[500px] border border-white/10">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQVJxEL78hq9soQT3jX_H7dDMfrdKTt-WxEwlPV3cIZ-bLqbSFsCdrOMs0nN2q9J2D1gCJVELjOPy2K8uweYYvem3u1kRknIF7lBkudghkxMARZg5o8Il4WzIe_ar36tuaLSUUdOwBYHSPgDxxVTyYkiw1L8dk6mEUmdV7oxeyHL2RZ7d7S2AXCHxdaZimhePm44-KGVnu3i2gB-xzlBFeKLB2YMavJ1WEm7gqZXxA8m26z_HUtc_l" alt="Look 3" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <span class="text-[10px] text-gold uppercase font-outfit font-bold block mb-1">LOOK 03</span>
+              <h3 class="font-display text-2xl text-white font-bold mb-1">Chiffon Pleated Blouse</h3>
+              <p class="text-xs text-gray-300 font-body">Silk chiffon with mother-of-pearl buttons</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Consultation Modal -->
+  <div id="consultation-modal-backdrop" class="fixed inset-0 bg-black/85 z-[100] hidden backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#0D0D0F] border border-white/10 w-full max-w-lg rounded-2xl shadow-2xl p-8 space-y-6 relative font-outfit">
+      <button onclick="closeConsultationModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-white">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div>
+        <span class="text-xs uppercase font-bold tracking-widest text-gold block mb-1">Private Fitting & Consultation</span>
+        <h2 class="font-display text-2xl font-bold text-white">Book Your Atelier Appointment</h2>
+      </div>
+      <form onsubmit="event.preventDefault(); showToast('Appointment request sent! Our salon director will contact you.'); closeConsultationModal();" class="space-y-4">
+        <div>
+          <label class="text-xs font-bold uppercase text-gray-400 block mb-1">Your Name</label>
+          <input type="text" required value="Sophia Sterling" class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white"/>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-gray-400 block mb-1">Email Address</label>
+          <input type="email" required value="sophia.sterling@fashion.com" class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white"/>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-gray-400 block mb-1">Preferred Salon Location</label>
+          <select class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white">
+            <option>Paris Atelier - Place Vendôme</option>
+            <option>Milan Salon - Via Montenapoleone</option>
+            <option>New York Boutique - Fifth Avenue</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-gray-400 block mb-1">Special Fitting Notes</label>
+          <textarea rows="3" placeholder="Tell us about the occasion..." class="w-full px-4 py-2.5 text-sm bg-black border border-white/20 rounded-lg text-white font-body"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3 text-xs font-bold uppercase tracking-widest">SUBMIT REQUEST</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto">
+    <div class="px-6 md:px-12 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
+      <p>© 2026 StyleHub Haute Couture. All rights reserved.</p>
+      <div class="mt-4 md:mt-0 flex space-x-6">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="collection.html" class="hover:text-white">Shop Collection</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function openConsultationModal() {
+      document.getElementById("consultation-modal-backdrop").classList.remove("hidden");
+    }
+    function closeConsultationModal() {
+      document.getElementById("consultation-modal-backdrop").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

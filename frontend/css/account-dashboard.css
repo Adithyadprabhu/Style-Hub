@@ -1,0 +1,1158 @@
+/* ============================================================
+   STYLEHUB — ACCOUNT DASHBOARD PREMIUM GLASSMORPHISM REDESIGN
+   Luxury Fashion-Tech Dashboard UI · 2026
+   ============================================================ */
+
+/* ── 1. CSS CUSTOM PROPERTIES ────────────────────────────── */
+:root {
+  --acc-pink:         #FF0A68;
+  --acc-pink-soft:    #FF4F91;
+  --acc-pink-glow:    rgba(255, 10, 104, 0.25);
+  --acc-pink-glow-lg: rgba(255, 10, 104, 0.15);
+  --acc-violet:       #8B5CF6;
+  --acc-violet-glow:  rgba(139, 92, 246, 0.20);
+  --acc-gold:         #D4AF37;
+  --acc-gold-glow:    rgba(212, 175, 55, 0.22);
+  --acc-obsidian:     #0B0B0D;
+  --acc-charcoal:     #111115;
+  --acc-surface:      rgba(255, 255, 255, 0.04);
+  --acc-border:       rgba(255, 255, 255, 0.10);
+  --acc-border-hi:    rgba(255, 255, 255, 0.18);
+  --acc-text:         #F5F5F5;
+  --acc-muted:        #9A9AA3;
+  --acc-glass-bg:     linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 100%);
+  --acc-blur:         blur(28px) saturate(150%);
+  --acc-shadow-card:  0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+  --acc-shadow-sm:    0 12px 40px rgba(0,0,0,0.4);
+  --acc-radius-lg:    24px;
+  --acc-radius-md:    16px;
+  --acc-radius-sm:    12px;
+}
+
+/* ── 2. BACKGROUND AMBIENT ENHANCEMENT ───────────────────── */
+.acc-ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.acc-orb-pink {
+  position: absolute;
+  top: -10%; right: -5%;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,10,104,0.09) 0%, rgba(255,10,104,0.03) 45%, transparent 70%);
+  filter: blur(120px);
+  animation: accOrbFloat1 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.acc-orb-violet {
+  position: absolute;
+  bottom: -15%; left: -8%;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,0.10) 0%, rgba(139,92,246,0.03) 45%, transparent 70%);
+  filter: blur(130px);
+  animation: accOrbFloat2 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.acc-orb-gold {
+  position: absolute;
+  top: 20%; left: 40%;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.07) 0%, rgba(212,175,55,0.02) 45%, transparent 70%);
+  filter: blur(100px);
+  animation: accOrbFloat3 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes accOrbFloat1 {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(-60px,80px) scale(1.08); }
+  100% { transform: translate(-30px,120px) scale(0.96); }
+}
+@keyframes accOrbFloat2 {
+  0%   { transform: translate(0,0) scale(1); }
+  60%  { transform: translate(80px,-60px) scale(1.10); }
+  100% { transform: translate(40px,-120px) scale(0.97); }
+}
+@keyframes accOrbFloat3 {
+  0%   { transform: translate(0,0) scale(1); opacity: 0.8; }
+  100% { transform: translate(40px,60px) scale(1.12); opacity: 1; }
+}
+
+/* ── 3. FLOATING GLASS NAVBAR ────────────────────────────── */
+.acc-nav-float-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 10px 12px 0;
+  pointer-events: none;
+}
+.acc-glass-navbar {
+  pointer-events: auto;
+  background: rgba(10,10,12,0.60);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 18px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.06);
+  padding: 14px 36px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.acc-logo {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #F5F5F5;
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  position: relative;
+}
+.acc-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--acc-pink), var(--acc-violet));
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 0 12px var(--acc-pink-glow);
+}
+.acc-logo:hover { color: #fff; text-shadow: 0 0 30px rgba(255,10,104,0.3); }
+.acc-logo:hover::after { width: 100%; }
+
+.acc-nav-link {
+  position: relative;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9A9AA3;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding-bottom: 2px;
+}
+.acc-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--acc-pink);
+  transition: width 0.35s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 0 8px var(--acc-pink);
+}
+.acc-nav-link:hover { color: #fff; }
+.acc-nav-link:hover::after { width: 100%; }
+
+.acc-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  color: #9A9AA3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: 'Outfit', sans-serif;
+  text-decoration: none;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.acc-icon-btn:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+.acc-icon-btn.active-account { color: var(--acc-pink); }
+.acc-icon-btn.active-account:hover {
+  color: var(--acc-pink-soft);
+  background: rgba(255,10,104,0.07);
+}
+
+/* ── 4. HERO TITLE SECTION ───────────────────────────────── */
+.acc-hero-section {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 48px 18px;
+  overflow: hidden;
+}
+.acc-hero-ghost {
+  position: absolute;
+  top: -10px; left: 0; right: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(5rem, 16vw, 20rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.025);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.acc-hero-content { position: relative; z-index: 2; }
+.acc-hero-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--acc-pink);
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: accFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s forwards;
+}
+.acc-hero-title {
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #F5F5F5;
+  line-height: 1;
+  margin-bottom: 12px;
+  position: relative;
+  opacity: 0;
+  animation: accFadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.25s forwards;
+}
+.acc-hero-title::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%);
+  animation: accTitleSweep 3s cubic-bezier(0.16,1,0.3,1) 1.2s forwards;
+  pointer-events: none;
+}
+.acc-hero-subtitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: #9A9AA3;
+  opacity: 0;
+  animation: accFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.45s forwards;
+}
+@keyframes accFadeUp {
+  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes accTitleSweep {
+  0%   { left: -100%; }
+  100% { left: 150%; }
+}
+
+/* ── 5. STATS ROW ────────────────────────────────────────── */
+.acc-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 1280px;
+  margin: 0 auto 28px;
+  padding: 0 48px;
+  opacity: 0;
+  animation: accSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+}
+.acc-stat-card {
+  background: var(--acc-glass-bg);
+  backdrop-filter: var(--acc-blur);
+  -webkit-backdrop-filter: var(--acc-blur);
+  border: 1px solid var(--acc-border);
+  border-radius: var(--acc-radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--acc-shadow-sm), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.35s ease;
+  cursor: default;
+}
+.acc-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+}
+.acc-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--acc-border-hi);
+  box-shadow: 0 22px 65px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+.acc-stat-icon {
+  font-size: 16px !important;
+  color: var(--acc-muted);
+  transition: color 0.3s ease;
+  margin-bottom: 4px;
+}
+.acc-stat-card:hover .acc-stat-icon { color: var(--acc-pink); }
+.acc-stat-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--acc-muted);
+}
+.acc-stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #F5F5F5;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.acc-stat-card.stat-rewards .acc-stat-value { color: var(--acc-gold); }
+.acc-stat-card.stat-rewards .acc-stat-icon { color: var(--acc-gold); }
+
+/* ── 6. PROFILE HERO CARD ────────────────────────────────── */
+.acc-profile-section {
+  max-width: 1280px;
+  margin: 0 auto 32px;
+  padding: 0 48px;
+  opacity: 0;
+  animation: accSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.65s forwards;
+}
+.acc-profile-card-inner {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 100%);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: var(--acc-radius-lg);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.45),
+    0 0 80px rgba(212,175,55,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.09);
+  overflow: hidden;
+  padding: 32px 36px;
+}
+.acc-profile-card-inner::before {
+  content: '';
+  position: absolute;
+  top: -60%; left: -30%;
+  width: 60%; height: 200%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.035) 50%, transparent 60%);
+  transform: skewX(-15deg);
+  pointer-events: none;
+  animation: accCardShimmer 9s ease-in-out 2.5s infinite;
+}
+.acc-profile-card-inner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+}
+@keyframes accCardShimmer {
+  0%   { left: -80%; }
+  100% { left: 130%; }
+}
+
+.acc-profile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+@media (min-width: 1024px) {
+  .acc-profile-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+.acc-profile-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .acc-profile-left {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+}
+
+/* ── 7. AVATAR RING ──────────────────────────────────────── */
+.acc-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.acc-avatar-ring {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--acc-pink), var(--acc-violet), var(--acc-gold));
+  box-shadow: 0 0 32px rgba(255,10,104,0.38), 0 0 70px rgba(139,92,246,0.18);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s ease;
+}
+.acc-avatar-ring::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.10);
+  pointer-events: none;
+}
+.acc-avatar-wrap:hover .acc-avatar-ring {
+  transform: scale(1.06);
+  box-shadow: 0 0 44px rgba(255,10,104,0.55), 0 0 90px rgba(139,92,246,0.28);
+}
+.acc-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 2.5px solid var(--acc-obsidian);
+}
+.acc-avatar-overlay {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.65);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+}
+.acc-avatar-wrap:hover .acc-avatar-overlay { opacity: 1; }
+.acc-status-dot {
+  position: absolute;
+  bottom: 5px; right: 5px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2.5px solid var(--acc-obsidian);
+  box-shadow: 0 0 10px rgba(34,197,94,0.6);
+  animation: accStatusPulse 2.5s ease-in-out infinite;
+}
+@keyframes accStatusPulse {
+  0%,100% { box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+  50%      { box-shadow: 0 0 18px rgba(34,197,94,0.9); }
+}
+
+/* ── 8. MEMBER BADGES ────────────────────────────────────── */
+.acc-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.acc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.acc-badge:hover { transform: translateY(-1px); }
+.acc-badge-gold {
+  color: var(--acc-gold);
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.35);
+  box-shadow: 0 0 18px rgba(212,175,55,0.10);
+}
+.acc-badge-gold:hover { box-shadow: 0 0 28px rgba(212,175,55,0.22); }
+.acc-badge-pink {
+  color: var(--acc-pink-soft);
+  background: rgba(255,10,104,0.07);
+  border: 1px solid rgba(255,10,104,0.30);
+  box-shadow: 0 0 18px rgba(255,10,104,0.08);
+}
+.acc-badge-pink:hover { box-shadow: 0 0 28px rgba(255,10,104,0.18); }
+.acc-badge-icon { font-size: 11px !important; vertical-align: middle; }
+
+/* ── 9. PROFILE NAME & META CHIPS ────────────────────────── */
+.acc-profile-name {
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: #F5F5F5;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.acc-meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.acc-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  color: var(--acc-muted);
+  padding: 5px 12px 5px 8px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  cursor: default;
+}
+.acc-meta-chip .material-symbols-outlined {
+  font-size: 14px !important;
+  color: var(--acc-muted);
+  transition: color 0.25s ease;
+}
+.acc-meta-chip:hover {
+  color: #F5F5F5;
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.12);
+}
+.acc-meta-chip:hover .material-symbols-outlined { color: var(--acc-pink); }
+
+/* ── 10. REWARDS WIDGET ──────────────────────────────────── */
+.acc-profile-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+}
+@media (max-width: 1023px) {
+  .acc-profile-right {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    width: 100%;
+  }
+}
+.acc-rewards-widget {
+  position: relative;
+  background: rgba(212,175,55,0.06);
+  border: 1px solid rgba(212,175,55,0.20);
+  border-radius: var(--acc-radius-md);
+  padding: 18px 24px;
+  min-width: 210px;
+  box-shadow: 0 0 40px rgba(212,175,55,0.06), inset 0 1px 0 rgba(212,175,55,0.10);
+  overflow: hidden;
+}
+.acc-rewards-widget::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.55), transparent);
+}
+.acc-rewards-label {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(212,175,55,0.8);
+  margin-bottom: 8px;
+}
+.acc-rewards-number-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.acc-rewards-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--acc-gold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(212,175,55,0.45);
+}
+.acc-rewards-unit {
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.20em;
+  color: rgba(212,175,55,0.65);
+}
+.acc-rewards-bar-wrap {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.acc-rewards-bar-fill {
+  height: 100%;
+  width: 82%;
+  background: linear-gradient(90deg, var(--acc-gold), rgba(212,175,55,0.6));
+  border-radius: 4px;
+  position: relative;
+  animation: accBarGrow 1.4s cubic-bezier(0.16,1,0.3,1) 1.4s both;
+}
+.acc-rewards-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--acc-gold);
+  box-shadow: 0 0 10px var(--acc-gold);
+}
+@keyframes accBarGrow { from { width: 0; } }
+.acc-rewards-bar-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  color: rgba(212,175,55,0.55);
+  letter-spacing: 0.08em;
+}
+.acc-sparkles {
+  position: absolute;
+  top: 10px; right: 14px;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+.acc-sparkle {
+  font-size: 10px;
+  color: rgba(212,175,55,0.6);
+  animation: accSparkle 2.5s ease-in-out infinite;
+}
+.acc-sparkle:nth-child(2) { animation-delay: 0.5s; font-size: 8px; }
+.acc-sparkle:nth-child(3) { animation-delay: 1s; font-size: 6px; }
+@keyframes accSparkle {
+  0%,100% { opacity: 0.4; transform: scale(1) translateY(0); }
+  50%      { opacity: 1; transform: scale(1.3) translateY(-2px); }
+}
+
+/* ── 11. SIGN OUT BUTTON ─────────────────────────────────── */
+.acc-signout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--acc-muted);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 100px;
+  padding: 12px 24px;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.acc-signout-btn:hover {
+  color: var(--acc-pink);
+  background: rgba(255,10,104,0.06);
+  border-color: rgba(255,10,104,0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(255,10,104,0.15);
+}
+
+/* ── 12. DASHBOARD GRID LAYOUT ───────────────────────────── */
+.acc-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+.acc-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+}
+@media (min-width: 768px) {
+  .acc-dashboard-grid { grid-template-columns: 220px 1fr; gap: 24px; }
+}
+@media (min-width: 1024px) {
+  .acc-dashboard-grid { grid-template-columns: 250px 1fr; gap: 28px; }
+}
+
+/* ── 13. GLASS SIDEBAR NAVIGATION ────────────────────────── */
+.acc-sidebar {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  opacity: 0;
+  animation: accSidebarIn 0.7s cubic-bezier(0.16,1,0.3,1) 0.85s forwards;
+}
+.acc-sidebar::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .acc-sidebar {
+    flex-direction: column;
+    overflow-x: visible;
+    padding-bottom: 0;
+    position: sticky;
+    top: 96px;
+    height: fit-content;
+    gap: 6px;
+  }
+}
+.acc-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--acc-radius-sm);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--acc-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease,
+              transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+  width: 100%;
+  overflow: hidden;
+}
+.acc-nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 15%;
+  height: 70%; width: 3px;
+  background: var(--acc-pink);
+  border-radius: 0 3px 3px 0;
+  opacity: 0;
+  transform: scaleY(0);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 0 14px var(--acc-pink);
+}
+.acc-nav-item:hover {
+  color: #F5F5F5;
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.10);
+  transform: translateX(3px);
+}
+.acc-nav-item.acc-nav-active {
+  color: var(--acc-pink);
+  background: rgba(255,10,104,0.07);
+  border-color: rgba(255,10,104,0.55);
+  box-shadow: 0 0 28px rgba(255,10,104,0.10), inset 0 1px 0 rgba(255,255,255,0.06);
+  transform: translateX(0);
+}
+.acc-nav-item.acc-nav-active::before { opacity: 1; transform: scaleY(1); }
+.acc-nav-icon {
+  font-size: 18px !important;
+  flex-shrink: 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.acc-nav-item:hover .acc-nav-icon { transform: scale(1.1); }
+.acc-nav-item.acc-nav-active .acc-nav-icon { color: var(--acc-pink); }
+@media (max-width: 767px) {
+  .acc-nav-item::before { display: none; }
+  .acc-nav-item:hover { transform: translateY(-2px); }
+}
+
+/* ── 14. CONTENT AREA ────────────────────────────────────── */
+.acc-content-area {
+  min-width: 0;
+  opacity: 0;
+  animation: accSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 1.0s forwards;
+}
+.acc-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #F5F5F5;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+/* ── 15. TAB PANE TRANSITION ─────────────────────────────── */
+.acc-tab-pane {
+  animation: accTabIn 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes accTabIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 16. ORDER CARDS ─────────────────────────────────────── */
+#tab-content-orders .glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--acc-radius-md);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.07);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+#tab-content-orders .glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+}
+#tab-content-orders .glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.16);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+#tab-content-orders img {
+  border-radius: 10px;
+  transition: transform 0.35s ease;
+}
+#tab-content-orders img:hover { transform: scale(1.06); }
+#tab-content-orders .text-pink {
+  background: linear-gradient(135deg, var(--acc-pink), var(--acc-pink-soft));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+}
+#tab-content-orders .btn-secondary {
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease,
+              transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+}
+#tab-content-orders .btn-secondary:hover {
+  color: var(--acc-pink) !important;
+  border-color: rgba(255,10,104,0.5) !important;
+  background: rgba(255,10,104,0.06) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,10,104,0.15);
+}
+
+/* Status pills */
+.acc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+}
+.acc-status-delivered {
+  background: rgba(34,197,94,0.08);
+  color: #4ade80;
+  border: 1px solid rgba(34,197,94,0.25);
+}
+.acc-status-processing {
+  background: rgba(245,158,11,0.08);
+  color: #fbbf24;
+  border: 1px solid rgba(245,158,11,0.25);
+}
+.acc-status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.acc-status-delivered .acc-status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34,197,94,0.9);
+  animation: accDotPulse 2s ease-in-out infinite;
+}
+.acc-status-processing .acc-status-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245,158,11,0.9);
+  animation: accDotPulse 1.5s ease-in-out infinite;
+}
+@keyframes accDotPulse {
+  0%,100% { opacity: 0.7; transform: scale(0.9); }
+  50%      { opacity: 1; transform: scale(1.25); }
+}
+
+/* ── 17. WISHLIST CARDS ──────────────────────────────────── */
+#wishlist-cards-grid .glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255,255,255,0.09) !important;
+  border-radius: var(--acc-radius-md) !important;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+#wishlist-cards-grid .glass-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(255,255,255,0.16) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.55) !important;
+}
+
+/* ── 18. ADDRESS CARDS ───────────────────────────────────── */
+.acc-address-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--acc-radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.acc-address-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 65px rgba(0,0,0,0.45);
+}
+.acc-address-default {
+  border-color: rgba(255,10,104,0.35);
+  box-shadow: 0 12px 40px rgba(255,10,104,0.06), inset 0 1px 0 rgba(255,10,104,0.08);
+}
+.acc-address-default:hover { border-color: rgba(255,10,104,0.55); }
+.acc-address-default::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,10,104,0.5), transparent);
+}
+.acc-address-badge {
+  display: inline-flex;
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.08);
+  color: var(--acc-muted);
+  border: 1px solid rgba(255,255,255,0.10);
+  width: fit-content;
+}
+.acc-address-default .acc-address-badge {
+  background: rgba(255,10,104,0.10);
+  color: var(--acc-pink-soft);
+  border-color: rgba(255,10,104,0.30);
+}
+.acc-address-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #F5F5F5;
+}
+.acc-address-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--acc-muted);
+}
+.acc-address-phone {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  color: rgba(154,154,163,0.7);
+}
+.acc-address-actions { 
+  display: flex; 
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px; 
+  padding-top: 6px; 
+}
+.acc-btn-ghost-danger {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.05);
+  transition: all 0.25s ease;
+}
+.acc-btn-ghost-danger:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #f87171;
+  transform: translateY(-1px);
+}
+
+.acc-add-btn {
+  font-family: 'Outfit', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F5F5F5;
+  background: var(--acc-pink);
+  border: none;
+  border-radius: 100px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 6px 24px rgba(255,10,104,0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.acc-add-btn:hover {
+  background: #ff2d7a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(255,10,104,0.5);
+}
+
+/* ── 19. GLASS FORM PANELS ───────────────────────────────── */
+.acc-glass-form {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--acc-radius-lg);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.07);
+  margin-bottom: 20px;
+}
+.acc-glass-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+}
+.acc-form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #F5F5F5;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.acc-form-sub {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  color: var(--acc-muted);
+  margin-bottom: 20px;
+}
+#tab-content-sizes input,
+#tab-content-sizes select,
+#tab-content-settings input,
+#tab-content-settings select {
+  background: rgba(0,0,0,0.30) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 12px !important;
+  color: #F5F5F5 !important;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+}
+#tab-content-sizes input:focus,
+#tab-content-sizes select:focus,
+#tab-content-settings input:focus,
+#tab-content-settings select:focus {
+  border-color: rgba(255,10,104,0.55) !important;
+  box-shadow: 0 0 0 3px rgba(255,10,104,0.08) !important;
+}
+#tab-content-settings input[type="password"] { letter-spacing: 0.1em; }
+
+/* Checkboxes */
+#tab-content-settings input[type="checkbox"] {
+  accent-color: var(--acc-pink);
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* ── 20. PAGE LOAD ANIMATIONS ────────────────────────────── */
+@keyframes accSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes accSidebarIn {
+  from { opacity: 0; transform: translateX(-22px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 21. FOOTER ──────────────────────────────────────────── */
+.acc-footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ── 22. RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .acc-hero-section,
+  .acc-stats-row,
+  .acc-profile-section,
+  .acc-dashboard-grid { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 767px) {
+  .acc-hero-section { padding: 32px 16px 12px; }
+  .acc-hero-ghost { font-size: clamp(4rem, 22vw, 8rem); }
+  .acc-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .acc-profile-section { padding: 0 16px; }
+  .acc-profile-card-inner { padding: 22px 18px; }
+  .acc-dashboard-grid { padding: 0 16px 60px; gap: 16px; }
+  .acc-rewards-widget { min-width: unset; width: 100%; }
+  .acc-glass-navbar { padding: 12px 20px; }
+}
+@media (max-width: 479px) {
+  .acc-stats-row { gap: 8px; }
+  .acc-stat-value { font-size: 1.5rem; }
+  .acc-profile-name { font-size: 1.5rem; }
+}
+
+/* ── 23. PREFERS-REDUCED-MOTION ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .acc-hero-title::after { display: none; }
+  .acc-rewards-bar-fill { animation: none; width: 82%; }
+  .acc-hero-eyebrow,
+  .acc-hero-title,
+  .acc-hero-subtitle,
+  .acc-stats-row,
+  .acc-profile-section,
+  .acc-sidebar,
+  .acc-content-area { opacity: 1; animation: none; }
+}
+
+/* ── 24. FOCUS STYLES ────────────────────────────────────── */
+.acc-nav-item:focus-visible,
+.acc-signout-btn:focus-visible,
+.acc-add-btn:focus-visible,
+.acc-icon-btn:focus-visible,
+.acc-logo:focus-visible {
+  outline: 2px solid var(--acc-pink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

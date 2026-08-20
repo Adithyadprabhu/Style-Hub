@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>StyleHub | Redirecting...</title>
+  <script>
+    (function() {
+      var loc = window.location;
+      if (loc.pathname.includes('/frontend')) {
+        loc.replace("login.html");
+      } else {
+        loc.replace("frontend/login.html");
+      }
+    })();
+  </script>
+</head>
+<body style="background-color: #050505; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;">
+  <p>Redirecting to <a href="frontend/login.html" style="color: #E91E63;">StyleHub Login</a>...</p>
+</body>
+</html>

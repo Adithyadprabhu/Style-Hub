@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleHub | Editorial Collection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pink": "#E91E63",
+            "soft-pink": "#FF4F91",
+            "gold": "#D4AF37"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Desktop Glass Floating Navbar -->
+  <header class="glass-nav glass-nav-sticky hidden md:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
+    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <nav class="flex space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=women">WOMEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=men">MEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=kids">KIDS</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW</a>
+
+    </nav>
+    
+    <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
+      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">search</span> SEARCH
+      </button>
+      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center">
+        <span class="material-symbols-outlined text-lg">favorite</span>
+        <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+      </a>
+      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1" title="My Account">
+        <span class="material-symbols-outlined text-lg">account_circle</span>
+      </a>
+      <button class="btn-open-cart hover:text-white transition-colors relative flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Header Bar -->
+  <div class="flex md:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
+    <button class="p-2 text-white" id="open-mobile-nav">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
+    <div class="flex items-center space-x-2">
+      <button class="btn-open-search p-2 text-white">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="account.html" class="p-2 text-white hover:text-pink transition-colors" title="My Account">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+      <button class="btn-open-cart p-2 text-white relative">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge-count badge-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Catalog Section -->
+  <main class="flex-grow w-full max-w-7xl mx-auto px-6 md:px-12 py-12">
+    
+    <!-- Editorial Collection Header -->
+    <div class="mb-10 pb-8 border-b border-white/10 flex flex-col md:flex-row justify-between items-end gap-6">
+      <div>
+        <span class="text-xs font-outfit uppercase tracking-[0.3em] text-[#A8A8A8] font-bold block mb-2">STYLEHUB / <span id="breadcrumb-category" class="text-pink">WOMEN</span></span>
+        <h1 id="collection-title" class="reveal-word-mask font-display text-4xl md:text-7xl font-bold text-white mb-3 tracking-tight">WOMEN'S<br/>COLLECTION</h1>
+        <p id="collection-subtitle" class="text-sm text-gray-400 max-w-2xl leading-relaxed font-body">
+          Curated contemporary luxury garments crafted from organic silks, wools, and cashmeres.
+        </p>
+      </div>
+
+      <!-- Sorting & Filter Triggers -->
+      <div class="flex items-center justify-between w-full md:w-auto gap-4">
+        <button id="mobileFilterBtn" class="md:hidden flex-1 border border-white/20 px-4 py-3 rounded-full flex items-center justify-center gap-2 text-xs uppercase font-outfit tracking-widest font-semibold text-white">
+          <span class="material-symbols-outlined text-base">tune</span> FILTERS
+        </button>
+
+        <!-- Custom Sorting Dropdown -->
+        <div class="relative flex-1 md:w-64">
+          <select id="sort-select" class="w-full appearance-none bg-[#121214] border border-white/20 text-white text-xs font-outfit uppercase tracking-widest py-3 pl-5 pr-10 rounded-full focus:outline-none focus:border-pink cursor-pointer">
+            <option value="recommended">Recommended</option>
+            <option value="newest">Newest Arrivals</option>
+            <option value="price_asc">Price: Low → High</option>
+            <option value="price_desc">Price: High → Low</option>
+            <option value="rating">Rating</option>
+            <option value="popularity">Popularity</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+            <span class="material-symbols-outlined">expand_more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Filter Pills Bar -->
+    <div id="active-pills-bar" class="mb-8 flex flex-wrap items-center gap-3">
+      <span class="text-xs uppercase font-outfit tracking-widest text-gray-400 mr-2">FILTER:</span>
+      <div id="active-pills-container" class="flex flex-wrap gap-2"></div>
+      <button id="clear-all-pills" class="text-xs font-outfit uppercase tracking-widest text-pink underline hover:text-white transition-colors ml-2 hidden">CLEAR ALL</button>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-8">
+      
+      <!-- Sleek Filter Sidebar -->
+      <aside id="filterSidebar" class="hidden md:block w-full md:w-64 shrink-0 glass-card p-6 shadow-xl transition-transform transform -translate-x-full md:translate-x-0 h-fit border border-white/10">
+        <div class="flex justify-between items-center md:hidden mb-6">
+          <h2 class="font-display text-2xl font-bold text-white">FILTER</h2>
+          <button id="closeFilterBtn" class="p-2 text-gray-400">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="space-y-6 font-outfit">
+          <!-- Categories Filter -->
+          <div class="border-b border-white/10 pb-6">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">CATEGORY</h3>
+            <div class="space-y-2.5 text-xs text-gray-400">
+              <label class="flex items-center cursor-pointer hover:text-white transition-colors">
+                <input type="checkbox" value="Dresses" class="filter-subcat rounded border-white/20 bg-black text-pink focus:ring-pink mr-3"/>
+                <span>Dresses</span>
+              </label>
+              <label class="flex items-center cursor-pointer hover:text-white transition-colors">
+                <input type="checkbox" value="Suits & Tailoring" class="filter-subcat rounded border-white/20 bg-black text-pink focus:ring-pink mr-3"/>
+                <span>Suits & Tailoring</span>
+              </label>
+              <label class="flex items-center cursor-pointer hover:text-white transition-colors">
+                <input type="checkbox" value="Tops" class="filter-subcat rounded border-white/20 bg-black text-pink focus:ring-pink mr-3"/>
+                <span>Tops</span>
+              </label>
+              <label class="flex items-center cursor-pointer hover:text-white transition-colors">
+                <input type="checkbox" value="Bottoms" class="filter-subcat rounded border-white/20 bg-black text-pink focus:ring-pink mr-3"/>
+                <span>Bottoms</span>
+              </label>
+              <label class="flex items-center cursor-pointer hover:text-white transition-colors">
+                <input type="checkbox" value="Outerwear" class="filter-subcat rounded border-white/20 bg-black text-pink focus:ring-pink mr-3"/>
+                <span>Outerwear</span>
+              </label>
+              <label class="flex items-center cursor-pointer hover:text-white transition-colors">
+                <input type="checkbox" value="Accessories" class="filter-subcat rounded border-white/20 bg-black text-pink focus:ring-pink mr-3"/>
+                <span>Accessories</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="border-b border-white/10 pb-6">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">PRICE</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between text-xs text-gray-400">
+                <span>$0</span>
+                <span id="price-val" class="font-bold text-pink">$1,500</span>
+              </div>
+              <input type="range" id="price-range" min="0" max="1500" step="50" value="1500" class="w-full accent-pink cursor-pointer"/>
+            </div>
+          </div>
+
+          <!-- Reset Filter Button -->
+          <button id="reset-filters-btn" class="btn-secondary w-full py-3 text-xs">CLEAR ALL FILTERS</button>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <div class="flex-1">
+        <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div id="no-products-msg" class="hidden text-center py-20 space-y-3 glass-card p-10">
+          <span class="material-symbols-outlined text-5xl text-gray-600">filter_alt_off</span>
+          <h3 class="font-display text-2xl font-bold text-white">No products found</h3>
+          <p class="text-xs text-gray-400">Try adjusting your filters to discover luxury pieces.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto">
+    <div class="px-6 md:px-12 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
+      <p>© 2026 StyleHub. All rights reserved.</p>
+      <div class="mt-4 md:mt-0 flex space-x-6">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="collection.html" class="hover:text-white">Women</a>
+        <a href="couture.html" class="hover:text-white">Haute Couture</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentCategory = "women";
+    let selectedSubcats = [];
+    let maxPrice = 1500;
+    let currentSort = "recommended";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initCatalogPage();
+    });
+
+    function initCatalogPage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get("category");
+      const subtitleEl = document.getElementById("collection-subtitle");
+      if (catParam) {
+        currentCategory = catParam.toLowerCase();
+        const titleEl = document.getElementById("collection-title");
+        if (currentCategory === "men") {
+          if (titleEl) { titleEl.dataset.rawText = "MEN'S<br/>COLLECTION"; titleEl.innerHTML = "MEN'S<br/>COLLECTION"; }
+          document.getElementById("breadcrumb-category").textContent = "MEN";
+          document.title = "StyleHub | Men's Collection";
+          if (subtitleEl) subtitleEl.textContent = "Sophisticated tailoring and refined suiting — crafted from the world's finest wools, cashmeres, and velvets.";
+        } else if (currentCategory === "kids") {
+          if (titleEl) { titleEl.dataset.rawText = "KIDS<br/>COLLECTION"; titleEl.innerHTML = "KIDS<br/>COLLECTION"; }
+          document.getElementById("breadcrumb-category").textContent = "KIDS";
+          document.title = "StyleHub | Kids Collection";
+          if (subtitleEl) subtitleEl.textContent = "Miniature luxury for the youngest style icons — velvet gowns, mini tuxedos, and silk party dresses.";
+        } else if (currentCategory === "new") {
+          if (titleEl) { titleEl.dataset.rawText = "NEW<br/>ARRIVALS"; titleEl.innerHTML = "NEW<br/>ARRIVALS"; }
+          document.getElementById("breadcrumb-category").textContent = "NEW";
+          document.title = "StyleHub | New Arrivals";
+          if (subtitleEl) subtitleEl.textContent = "The latest drops across all categories — freshly curated and limited in availability.";
+        } else if (currentCategory === "sale") {
+          if (titleEl) { titleEl.dataset.rawText = "SEASONAL<br/>SALE"; titleEl.innerHTML = "SEASONAL<br/>SALE"; }
+          document.getElementById("breadcrumb-category").textContent = "SALE";
+          document.title = "StyleHub | Seasonal Sale";
+          if (subtitleEl) subtitleEl.textContent = "Exceptional pieces at exceptional prices — select styles reduced for the season.";
+        } else if (currentCategory === "women") {
+          if (titleEl) { titleEl.dataset.rawText = "WOMEN'S<br/>COLLECTION"; titleEl.innerHTML = "WOMEN'S<br/>COLLECTION"; }
+          document.getElementById("breadcrumb-category").textContent = "WOMEN";
+          document.title = "StyleHub | Women's Collection";
+          if (subtitleEl) subtitleEl.textContent = "Elevated womenswear — from sculpted silk gowns to fluid cocktail dresses, each piece is a statement.";
+        }
+      }
+
+      if (window.initRevealAnimations) {
+        window.initRevealAnimations();
+      }
+
+      const sortSelect = document.getElementById("sort-select");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          currentSort = e.target.value;
+          renderCatalog();
+        });
+      }
+
+      const priceRange = document.getElementById("price-range");
+      const priceVal = document.getElementById("price-val");
+      if (priceRange) {
+        priceRange.addEventListener("input", (e) => {
+          maxPrice = parseInt(e.target.value);
+          priceVal.textContent = formatCurrency(maxPrice);
+          renderCatalog();
+        });
+      }
+
+      const subcatCheckboxes = document.querySelectorAll(".filter-subcat");
+      subcatCheckboxes.forEach(cb => {
+        cb.addEventListener("change", () => {
+          selectedSubcats = Array.from(subcatCheckboxes)
+            .filter(c => c.checked)
+            .map(c => c.value);
+          renderCatalog();
+        });
+      });
+
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const clearPillsBtn = document.getElementById("clear-all-pills");
+      
+      const resetAll = () => {
+        subcatCheckboxes.forEach(c => c.checked = false);
+        selectedSubcats = [];
+        maxPrice = 1500;
+        if (priceRange) priceRange.value = 1500;
+        if (priceVal) priceVal.textContent = formatCurrency(1500);
+        renderCatalog();
+      };
+
+      if (resetBtn) resetBtn.addEventListener("click", resetAll);
+      if (clearPillsBtn) clearPillsBtn.addEventListener("click", resetAll);
+
+      const mobileFilterBtn = document.getElementById("mobileFilterBtn");
+      const closeFilterBtn = document.getElementById("closeFilterBtn");
+      const filterSidebar = document.getElementById("filterSidebar");
+
+      if (mobileFilterBtn && filterSidebar) {
+        mobileFilterBtn.addEventListener("click", () => {
+          filterSidebar.classList.remove("hidden", "-translate-x-full");
+        });
+      }
+      if (closeFilterBtn && filterSidebar) {
+        closeFilterBtn.addEventListener("click", () => {
+          filterSidebar.classList.add("-translate-x-full", "hidden");
+        });
+      }
+
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const store = window.styleHubStore;
+      if (!store) {
+        setTimeout(renderCatalog, 50);
+        return;
+      }
+      let products = store.getProducts();
+      const grid = document.getElementById("catalog-products-grid");
+      const noProdMsg = document.getElementById("no-products-msg");
+
+      if (!grid) return;
+
+      if (currentCategory === "women") {
+        products = products.filter(p => p.category === "women");
+      } else if (currentCategory === "men") {
+        products = products.filter(p => p.category === "men");
+      } else if (currentCategory === "kids") {
+        products = products.filter(p => p.category === "kids");
+      } else if (currentCategory === "new") {
+        products = products.filter(p => p.tag === "New" || p.isLimited);
+      } else if (currentCategory === "sale") {
+        products = products.filter(p => p.discount);
+      }
+
+      if (selectedSubcats.length > 0) {
+        products = products.filter(p => selectedSubcats.includes(p.subCategory));
+      }
+
+      products = products.filter(p => p.price <= maxPrice);
+
+      if (currentSort === "price_asc") {
+        products.sort((a, b) => a.price - b.price);
+      } else if (currentSort === "price_desc") {
+        products.sort((a, b) => b.price - a.price);
+      } else if (currentSort === "newest") {
+        products.sort((a, b) => b.id.localeCompare(a.id));
+      } else if (currentSort === "rating") {
+        products.sort((a, b) => b.rating - a.rating);
+      }
+
+      renderPills();
+
+      if (products.length === 0) {
+        grid.innerHTML = "";
+        if (noProdMsg) noProdMsg.classList.remove("hidden");
+        return;
+      }
+
+      if (noProdMsg) noProdMsg.classList.add("hidden");
+
+      grid.innerHTML = products.map(p => {
+        const isWish = store.isInWishlist(p.id);
+        return `
+          <div onclick="triggerCardSelectAnim(this)" class="group glass-card hover-lift overflow-hidden flex flex-col justify-between border border-white/10">
+            <div class="relative overflow-hidden h-84 bg-[#08080a]">
+              ${p.tag ? `<span class="absolute top-3 left-3 z-10 bg-pink text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">${p.tag}</span>` : ''}
+              <button onclick="toggleWishlistCatalog('${p.id}', this, event)" class="absolute top-3 right-3 z-10 p-2.5 rounded-full bg-black/60 hover:bg-black text-gray-300 hover:text-pink transition-colors">
+                <span class="material-symbols-outlined ${isWish ? 'text-pink icon-fill' : ''}">${isWish ? 'favorite' : 'favorite'}</span>
+              </button>
+              <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-85" onerror="this.closest('.relative').style.minHeight='0';this.closest('.relative').style.height='auto';this.style.display='none';"/>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                <button onclick="openQuickView('${p.id}')" class="px-5 py-2.5 bg-white text-black text-xs font-semibold uppercase tracking-wider rounded-full shadow hover:bg-pink hover:text-white transition-colors">Quick View</button>
+              </div>
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between bg-[#121214] pink-accent-line">
+              <div>
+                <span class="text-[10px] text-[#D4AF37] font-outfit uppercase tracking-widest font-bold block mb-1">${p.brand}</span>
+                <a href="product.html?id=${p.id}" class="font-display text-lg font-bold text-white hover:text-pink transition-colors line-clamp-1 block mb-2">${p.title}</a>
+                <div class="flex items-baseline space-x-2 mb-4 font-outfit">
+                  <span class="font-bold text-base text-white">${formatCurrency(p.price)}</span>
+                  ${p.originalPrice ? `<span class="line-through text-xs text-gray-500">${formatCurrency(p.originalPrice)}</span>` : ''}
+                </div>
+              </div>
+              <button onclick="window.styleHubStore.addToCart('${p.id}', 1); triggerFlyToCart('${p.image}', event); showToast('Added to bag!');" class="btn-secondary w-full py-3 text-xs">Add to Bag</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPills() {
+      const container = document.getElementById("active-pills-container");
+      const clearBtn = document.getElementById("clear-all-pills");
+      if (!container) return;
+
+      let html = "";
+      if (selectedSubcats.length > 0) {
+        selectedSubcats.forEach(s => {
+          html += `<span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-outfit text-white flex items-center gap-1.5">${s} <button onclick="removeSubcatPill('${s}')" class="hover:text-pink">×</button></span>`;
+        });
+      }
+      if (maxPrice < 1500) {
+        html += `<span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-outfit text-white flex items-center gap-1.5">Under ${formatCurrency(maxPrice)}</span>`;
+      }
+
+      container.innerHTML = html;
+      if (clearBtn) {
+        if (selectedSubcats.length > 0 || maxPrice < 1500) {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    function removeSubcatPill(name) {
+      const cb = document.querySelector(`.filter-subcat[value="${name}"]`);
+      if (cb) cb.checked = false;
+      selectedSubcats = selectedSubcats.filter(s => s !== name);
+      renderCatalog();
+    }
+
+    function toggleWishlistCatalog(productId, btn, event) {
+      if (event) triggerHeartBurst(event);
+      const added = window.styleHubStore.toggleWishlist(productId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (added) {
+        icon.classList.add('text-pink', 'icon-fill');
+        showToast('Saved to Wishlist');
+      } else {
+        icon.classList.remove('text-pink', 'icon-fill');
+        showToast('Removed from Wishlist');
+      }
+    }
+  </script>
+</body>
+</html>

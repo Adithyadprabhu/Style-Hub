@@ -51,7 +51,6 @@
 <body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen relative"
   style="animation: pageEnterFade 0.45s ease forwards;">
 
-
   <!-- Top Dark Gradient Overlay -->
   <div class="fixed top-0 left-0 w-full h-[70vh] pointer-events-none z-10 opacity-90"
     style="background: radial-gradient(85% 85% at 50% 0%, #050505 0%, rgba(5, 5, 5, 0.85) 65%, rgba(5, 5, 5, 0) 100%);">
@@ -59,112 +58,159 @@
 
   <!-- Desktop Glass Floating Navbar -->
   <header
-    class="glass-nav glass-nav-sticky hidden md:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
+    class="glass-nav glass-nav-sticky hidden lg:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
     <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors"
       href="index.html">STYLEHUB</a>
 
+    <nav class="flex space-x-8 xl:space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=women">WOMEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=men">MEN</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=kids">KIDS</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="couture.html">ATELIER</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW ARRIVALS</a>
+    </nav>
+
     <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
-      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1">
+      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1.5 touch-target" aria-label="Search Collection">
         <span class="material-symbols-outlined text-lg">search</span> SEARCH
       </button>
-      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center">
+      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center touch-target" title="My Wishlist" aria-label="View Wishlist">
         <span class="material-symbols-outlined text-lg">favorite</span>
         <span class="wishlist-badge-count badge-count" style="display:none">0</span>
       </a>
-      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1"
-        title="My Account">
+      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1 touch-target"
+        title="My Account" aria-label="My Account">
         <span class="material-symbols-outlined text-lg">account_circle</span>
       </a>
-      <button class="btn-open-cart hover:text-white transition-colors relative flex items-center gap-1">
+      <button class="btn-open-cart hover:text-white transition-colors relative flex items-center gap-1 touch-target" aria-label="Shopping Bag">
         <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
         <span class="cart-badge-count badge-count" style="display:none">0</span>
       </button>
     </div>
   </header>
 
-  <!-- Mobile Header Bar -->
+  <!-- Mobile & Tablet Header Bar (Visible on screens < 1024px) -->
   <div
-    class="flex md:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
-    <button class="p-2 text-white" id="open-mobile-nav">
-      <span class="material-symbols-outlined">menu</span>
+    class="flex lg:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/95 backdrop-blur-md sticky top-0 z-40 border-b border-white/10 mobile-header-bar">
+    <button class="p-2.5 text-white touch-target btn-open-mobile-menu" id="open-mobile-nav" aria-label="Open Navigation Menu">
+      <span class="material-symbols-outlined text-2xl">menu</span>
     </button>
-    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
-    <div class="flex items-center space-x-2">
-      <button class="btn-open-search p-2 text-white">
-        <span class="material-symbols-outlined">search</span>
+    
+    <a class="font-display text-2xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <div class="flex items-center space-x-1">
+      <button class="btn-open-search p-2.5 text-white touch-target" aria-label="Search">
+        <span class="material-symbols-outlined text-xl">search</span>
       </button>
-      <a href="account.html" class="p-2 text-white hover:text-pink transition-colors" title="My Account">
-        <span class="material-symbols-outlined">account_circle</span>
+      <a href="account.html?tab=wishlist" class="p-2.5 text-white hover:text-pink transition-colors relative touch-target" title="Wishlist" aria-label="Wishlist">
+        <span class="material-symbols-outlined text-xl">favorite</span>
+        <span class="wishlist-badge-count badge-count" style="display:none">0</span>
       </a>
-      <button class="btn-open-cart p-2 text-white relative">
-        <span class="material-symbols-outlined">shopping_bag</span>
+      <button class="btn-open-cart p-2.5 text-white relative touch-target" aria-label="Open Shopping Bag">
+        <span class="material-symbols-outlined text-xl">shopping_bag</span>
         <span class="cart-badge-count badge-count" style="display:none">0</span>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Nav Drawer -->
-  <div class="fixed inset-0 bg-black/80 z-[55] hidden transition-opacity" id="mobile-nav-overlay"></div>
+  <!-- Luxury Fullscreen Mobile Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-overlay" aria-hidden="true"></div>
   <nav
-    class="fixed left-0 top-0 h-full w-80 z-[60] bg-[#0D0D0F] border-r border-white/10 flex flex-col p-6 transform -translate-x-full transition-transform duration-300 md:hidden"
-    id="mobile-nav">
-    <div class="flex justify-between items-center mb-8">
+    class="mobile-nav-luxury"
+    id="mobile-nav"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile Navigation Menu">
+    
+    <div class="flex justify-between items-center mb-6 pb-4 border-b border-white/10">
       <div>
-        <h2 class="font-display text-2xl font-bold text-white">STYLEHUB</h2>
-        <p class="text-xs text-[#A8A8A8] mt-1">Collection 2026</p>
+        <h2 class="font-display text-2xl font-bold text-white tracking-tight">STYLEHUB</h2>
+        <p class="text-[11px] font-outfit uppercase tracking-[0.25em] text-pink mt-0.5 font-semibold">Haute Couture 2026</p>
       </div>
-      <button class="p-2 text-white" id="close-mobile-nav">
-        <span class="material-symbols-outlined">close</span>
+      <button class="p-2.5 text-gray-400 hover:text-white rounded-full bg-white/5 hover:bg-white/10 transition-colors touch-target btn-close-mobile-menu" id="close-mobile-nav" aria-label="Close Menu">
+        <span class="material-symbols-outlined text-xl">close</span>
       </button>
     </div>
-    <div class="flex-1 overflow-y-auto space-y-3 font-outfit text-xs uppercase tracking-widest">
-      <a class="flex items-center space-x-4 bg-pink text-white rounded-lg p-3 font-semibold" href="index.html">
-        <span class="material-symbols-outlined">home</span><span>Home</span>
+
+    <!-- Navigation Links -->
+    <div class="flex-1 overflow-y-auto space-y-2 pr-1 no-scrollbar">
+      <a class="mobile-nav-link active" href="index.html">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">home</span>Home</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
       </a>
-      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors"
-        href="collection.html?category=women">
-        <span class="material-symbols-outlined">female</span><span>Women</span>
+      <a class="mobile-nav-link" href="collection.html?category=women">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">female</span>Women's Collection</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
       </a>
-      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors"
-        href="collection.html?category=men">
-        <span class="material-symbols-outlined">male</span><span>Men</span>
+      <a class="mobile-nav-link" href="collection.html?category=men">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">male</span>Men's Collection</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
       </a>
-      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors"
-        href="collection.html?category=kids">
-        <span class="material-symbols-outlined">child_care</span><span>Kids</span>
+      <a class="mobile-nav-link" href="collection.html?category=kids">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">child_care</span>Junior &amp; Kids</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
       </a>
-      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors"
-        href="couture.html">
-        <span class="material-symbols-outlined">auto_awesome</span><span>Haute Couture</span>
+      <a class="mobile-nav-link" href="couture.html">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg text-gold">auto_awesome</span>Haute Couture Atelier</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
       </a>
-      <a class="flex items-center space-x-4 text-gray-300 p-3 hover:bg-white/10 rounded-lg transition-colors"
-        href="account.html">
-        <span class="material-symbols-outlined">person</span><span>My StyleHub</span>
+      <a class="mobile-nav-link" href="collection.html?category=new">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">sparkles</span>New Arrivals 2026</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
       </a>
+
+      <div class="pt-4 pb-2 border-t border-white/10 my-2">
+        <span class="text-[10px] uppercase font-outfit tracking-[0.3em] text-gray-500 font-bold px-3 block mb-2">My Luxury Profile</span>
+        <a class="mobile-nav-link" href="account.html">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">person</span>My Account &amp; Orders</span>
+          <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+        </a>
+        <a class="mobile-nav-link" href="account.html?tab=wishlist">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">favorite</span>Saved Wishlist</span>
+          <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+        </a>
+        <a class="mobile-nav-link" href="about.html">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">history_edu</span>Brand Story &amp; Sustainability</span>
+          <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+        </a>
+        <a class="mobile-nav-link" href="contact.html">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">support_agent</span>VIP Concierge Support</span>
+          <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Footer Actions -->
+    <div class="pt-4 border-t border-white/10 mt-auto grid grid-cols-2 gap-2">
+      <button class="btn-open-search btn-secondary py-2.5 text-[11px] w-full flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">search</span> Search
+      </button>
+      <button class="btn-open-cart btn-primary py-2.5 text-[11px] w-full flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">shopping_bag</span> Bag
+      </button>
     </div>
   </nav>
 
-  <!-- Cinematic Full-Screen Hero (85vh) -->
+  <!-- Cinematic Full-Screen Hero (100svh / 85vh fallback) -->
   <main class="flex-grow">
-    <section class="relative w-full h-[85vh] min-h-[620px] flex items-center justify-center overflow-hidden">
+    <section class="relative w-full min-h-[85vh] h-[100svh] min-h-[580px] max-h-[1080px] flex items-center justify-center overflow-hidden">
       <!-- High Fashion Image & Subtle Video Overlay -->
       <div class="absolute inset-0 z-0 overflow-hidden">
-        <img class="w-full h-full object-cover object-center opacity-65 hero-editorial-backdrop"
+        <img class="w-full h-full object-cover object-center opacity-60 hero-editorial-backdrop"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9xZgEyU2VhWrJUfI2y6NSwMertRpN9GQbyT10lToupCmmg4OvRMv2eAAA0QtUexWlubgIF3F_WJsmFEZdsqLJdaQv8j8KohsUHBELq0EAv6MaON6pm3En3h6quM3pc9a4bzXMOO2AkH2FwFyOWAy1LpDuXVSIbvGACW3mOTmPc6QBnDDIOHyWt6Yi4h_6IzrpqaCDeeH90VsMRhhEpvwlaoEeODnGQ8AZjcA6Xh-R1O3QrkWd7CsV"
-          alt="Fashion Hero" />
+          alt="StyleHub Luxury Fashion Editorial" />
         <div class="hero-ambient-light"></div>
         <div class="hero-bg-text-watermark">ATELIER</div>
         <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-[#050505]/70"></div>
       </div>
 
-      <div class="relative z-20 max-w-5xl mx-auto px-6 text-center flex flex-col items-center">
+      <div class="relative z-20 max-w-5xl mx-auto px-6 text-center flex flex-col items-center py-12">
         <!-- Small Label -->
-        <span class="text-xs font-outfit uppercase tracking-[0.35em] text-[#A8A8A8] font-bold mb-4 block">STYLEHUB /
-          COLLECTION 2026</span>
+        <span class="text-xs font-outfit uppercase tracking-[0.35em] text-[#A8A8A8] font-bold mb-4 block">STYLEHUB / COLLECTION 2026</span>
 
         <!-- Main Heading Reveal -->
         <h1
-          class="reveal-word-mask font-display text-5xl md:text-8xl font-bold leading-tight mb-6 text-white text-shadow-xl tracking-tight">
+          class="reveal-word-mask font-display hero-title-clamp font-bold leading-tight mb-6 text-white text-shadow-xl tracking-tight">
           DEFINE<br />YOUR STYLE.
         </h1>
 
@@ -174,43 +220,60 @@
         </p>
 
         <!-- CTA Buttons -->
-        <div class="flex flex-wrap gap-5 items-center justify-center">
-          <a href="collection.html" class="hero-btn btn-primary">
-            <span>SHOP COLLECTION</span>
+        <div class="flex flex-wrap gap-4 items-center justify-center w-full max-w-md">
+          <a href="collection.html?category=women" class="hero-btn btn-primary flex-1 min-w-[160px] touch-target">
+            <span>SHOP WOMEN</span>
             <span class="pink-status-dot"></span>
           </a>
-          <a href="collection.html?category=new" class="btn-secondary">
-            <span>EXPLORE NEW ARRIVALS</span>
+          <a href="collection.html?category=men" class="btn-secondary flex-1 min-w-[160px] touch-target">
+            <span>SHOP MEN</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Interactive ImageScatter Component Experience -->
-    <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/10" id="scatter-canvas-container">
-      <div
-        class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 border-b border-white/10 pb-6">
+    <!-- Featured Atelier Collection Showcase -->
+    <section class="py-20 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/10" id="featured-collection">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-white/10 pb-6 gap-4">
         <div>
-          <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold block mb-2">INTERACTIVE
-            SCATTER EDITORIAL</span>
-          <h2 class="flip-text font-display text-4xl md:text-6xl text-white font-bold tracking-tight"
+          <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold block mb-2">CURATED ATELIER EDIT</span>
+          <h2 class="font-display section-title-clamp font-bold text-white tracking-tight">ICONIC PIECES</h2>
+        </div>
+        <a href="collection.html" class="inline-flex items-center gap-2 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8] hover:text-white transition-colors touch-target">
+          <span>VIEW FULL COLLECTION</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- 1/2/4-Column Responsive Grid -->
+      <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <!-- Rendered dynamically by renderHomeProducts() -->
+      </div>
+    </section>
+
+    <!-- Interactive ImageScatter Lookbook Experience -->
+    <section class="py-20 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/10" id="scatter-canvas-container">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-white/10 pb-6">
+        <div>
+          <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold block mb-2">INTERACTIVE SCATTER EDITORIAL</span>
+          <h2 class="flip-text font-display section-title-clamp text-white font-bold tracking-tight"
             data-flip-text="EXPLORE LOOKBOOK">EXPLORE LOOKBOOK</h2>
         </div>
         <p class="text-xs text-gray-400 font-outfit max-w-sm mt-3 md:mt-0 leading-relaxed">
-          Hover over or click any collection section below to scatter its editorial frames across the interactive studio
-          canvas.
+          Tap or hover over any collection category to scatter its editorial frames across the interactive studio canvas.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Interactive Headings List -->
-        <div class="lg:col-span-5 flex flex-col space-y-4 z-20" id="scatter-headings-list">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Interactive Headings List (Pills on Mobile, Stacked on Desktop) -->
+        <div class="lg:col-span-5 flex flex-col space-y-3 z-20" id="scatter-headings-list">
           <!-- Populated by initImageScatter JS -->
         </div>
 
         <!-- Scattered Image Canvas with Liquid Ocean Background -->
         <div
-          class="lg:col-span-7 relative h-[480px] md:h-[550px] rounded-3xl overflow-hidden flex items-center justify-center liquid-ocean-wrapper p-6">
+          class="lg:col-span-7 relative h-[340px] sm:h-[420px] md:h-[520px] rounded-3xl overflow-hidden flex items-center justify-center liquid-ocean-wrapper p-4 md:p-6">
           <canvas class="liquid-ocean-canvas"></canvas>
           <div class="liquid-ocean-glow"></div>
           <div class="w-full h-full relative z-10" id="scatter-canvas-inner">
@@ -264,62 +327,82 @@
     </section>
   </main>
 
-  <!-- Oversized Luxury Footer -->
-  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto pt-20">
+  <!-- Oversized Luxury Responsive Footer -->
+  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto pt-16 safe-bottom-pad">
     <div class="max-w-7xl mx-auto px-6 md:px-12">
 
       <!-- Top Footer Banner -->
-      <div class="text-center pb-16 border-b border-white/10">
-        <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold mb-3 block">STAY IN
-          STYLE.</span>
-        <h3 class="font-display text-4xl md:text-6xl font-bold text-white tracking-tight">WEAR. EXPRESS. REPEAT.</h3>
+      <div class="text-center pb-12 md:pb-16 border-b border-white/10">
+        <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold mb-3 block">STAY IN STYLE.</span>
+        <h3 class="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-tight">WEAR. EXPRESS. REPEAT.</h3>
       </div>
 
-      <!-- Links Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 py-16 text-xs font-outfit uppercase tracking-widest">
-        <div>
+      <!-- Responsive Accordion / Grid Links -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-10 py-12 md:py-16 text-xs font-outfit uppercase tracking-widest">
+        <!-- Brand Info -->
+        <div class="pb-6 md:pb-0 border-b md:border-b-0 border-white/10">
           <span class="font-display text-2xl font-bold text-white tracking-tighter mb-4 block">STYLEHUB</span>
           <p class="text-gray-400 leading-relaxed font-body normal-case text-sm">
             Modern luxury fashion blending classical tailoring with digital precision.
           </p>
         </div>
-        <div>
-          <h4 class="text-white font-bold mb-6">SHOP</h4>
-          <ul class="space-y-3 text-gray-400">
-            <li><a class="hover:text-white transition-colors" href="collection.html?category=women">Women's
-                Collection</a></li>
-            <li><a class="hover:text-white transition-colors" href="collection.html?category=men">Men's Collection</a>
-            </li>
-            <li><a class="hover:text-white transition-colors" href="collection.html?category=kids">Kids Collection</a>
-            </li>
-            <li><a class="hover:text-white transition-colors" href="couture.html">Haute Couture</a></li>
-          </ul>
+
+        <!-- Shop Accordion Group -->
+        <div class="footer-accordion-item">
+          <button class="footer-accordion-btn">
+            <span>SHOP</span>
+            <span class="material-symbols-outlined footer-accordion-icon">expand_more</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="space-y-3 text-gray-400">
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=women">Women's Collection</a></li>
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=men">Men's Collection</a></li>
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=kids">Kids Collection</a></li>
+              <li><a class="hover:text-white transition-colors" href="couture.html">Haute Couture</a></li>
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=new">New Arrivals</a></li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h4 class="text-white font-bold mb-6">COMPANY & ASSISTANCE</h4>
-          <ul class="space-y-3 text-gray-400">
-            <li><a class="hover:text-white transition-colors" href="about.html">About Us & Atelier</a></li>
-            <li><a class="hover:text-white transition-colors" href="contact.html">Contact & Store Locator</a></li>
-            <li><a class="hover:text-white transition-colors" href="account.html">Customer Service</a></li>
-            <li><a class="hover:text-white transition-colors" href="checkout.html">Shipping & Returns</a></li>
-            <li><a class="hover:text-white transition-colors" href="account.html">Track Order</a></li>
-          </ul>
+
+        <!-- Company Accordion Group -->
+        <div class="footer-accordion-item">
+          <button class="footer-accordion-btn">
+            <span>COMPANY &amp; ASSISTANCE</span>
+            <span class="material-symbols-outlined footer-accordion-icon">expand_more</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="space-y-3 text-gray-400">
+              <li><a class="hover:text-white transition-colors" href="about.html">About Us &amp; Atelier</a></li>
+              <li><a class="hover:text-white transition-colors" href="contact.html">Contact &amp; Store Locator</a></li>
+              <li><a class="hover:text-white transition-colors" href="account.html">Customer Service</a></li>
+              <li><a class="hover:text-white transition-colors" href="checkout.html">Shipping &amp; Returns</a></li>
+              <li><a class="hover:text-white transition-colors" href="account.html">Track Order</a></li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h4 class="text-white font-bold mb-6">SOCIAL</h4>
-          <ul class="space-y-3 text-gray-400">
-            <li><a class="hover:text-pink transition-colors" href="#">Instagram</a></li>
-            <li><a class="hover:text-pink transition-colors" href="#">X / Twitter</a></li>
-            <li><a class="hover:text-pink transition-colors" href="#">LinkedIn</a></li>
-          </ul>
+
+        <!-- Social Accordion Group -->
+        <div class="footer-accordion-item">
+          <button class="footer-accordion-btn">
+            <span>SOCIAL &amp; CONCIERGE</span>
+            <span class="material-symbols-outlined footer-accordion-icon">expand_more</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="space-y-3 text-gray-400">
+              <li><a class="hover:text-pink transition-colors" href="#">Instagram</a></li>
+              <li><a class="hover:text-pink transition-colors" href="#">X / Twitter</a></li>
+              <li><a class="hover:text-pink transition-colors" href="#">LinkedIn</a></li>
+              <li><a class="hover:text-pink transition-colors" href="contact.html">VIP Appointments</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <!-- Copyright Bottom -->
       <div
-        class="py-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
+        class="py-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit gap-3">
         <p>© 2026 StyleHub. All rights reserved.</p>
-        <p class="mt-2 md:mt-0">Curated with Luxury Fashion UI</p>
+        <p>Curated with Luxury Fashion UI</p>
       </div>
     </div>
   </footer>
@@ -337,7 +420,7 @@
         setTimeout(renderHomeProducts, 50);
         return;
       }
-      const products = store.getProducts();
+      const products = store.getProducts().slice(0, 8);
       const grid = document.getElementById("home-products-grid");
       if (!grid) return;
 
@@ -345,26 +428,26 @@
         const isWish = store.isInWishlist(p.id);
         return `
           <div class="group glass-card hover-lift overflow-hidden flex flex-col justify-between border border-white/10">
-            <div class="relative overflow-hidden h-84 bg-[#08080a]">
+            <div class="product-card-aspect">
               ${p.tag ? `<span class="absolute top-3 left-3 z-10 bg-pink text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">${p.tag}</span>` : ''}
-              <button onclick="toggleWishlistHome('${p.id}', this)" class="absolute top-3 right-3 z-10 p-2.5 rounded-full bg-black/60 hover:bg-black text-gray-300 hover:text-pink transition-colors">
+              <button onclick="toggleWishlistHome('${p.id}', this)" class="absolute top-3 right-3 z-10 p-2.5 rounded-full bg-black/60 hover:bg-black text-gray-300 hover:text-pink transition-colors touch-target" aria-label="Add to wishlist">
                 <span class="material-symbols-outlined ${isWish ? 'text-pink icon-fill' : ''}">${isWish ? 'favorite' : 'favorite'}</span>
               </button>
-              <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-85"/>
-              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
-                <button onclick="openQuickView('${p.id}')" class="px-5 py-2.5 bg-white text-black text-xs font-semibold uppercase tracking-wider rounded-full shadow hover:bg-pink hover:text-white transition-colors">Quick View</button>
+              <img src="${p.image}" alt="${p.title}" loading="lazy" class="transition-transform duration-700 group-hover:scale-105 opacity-90"/>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3 p-4">
+                <button onclick="openQuickView('${p.id}')" class="px-5 py-2.5 bg-white text-black text-xs font-semibold uppercase tracking-wider rounded-full shadow hover:bg-pink hover:text-white transition-colors touch-target">Quick View</button>
               </div>
             </div>
-            <div class="p-6 flex flex-col flex-1 justify-between bg-[#121214] pink-accent-line">
+            <div class="p-5 flex flex-col flex-1 justify-between bg-[#121214] pink-accent-line">
               <div>
                 <span class="text-[10px] text-[#D4AF37] font-outfit uppercase tracking-widest font-bold block mb-1">${p.brand}</span>
-                <a href="product.html?id=${p.id}" class="font-display text-lg font-bold text-white hover:text-pink transition-colors line-clamp-1 block mb-2">${p.title}</a>
+                <a href="product.html?id=${p.id}" class="font-display card-title-clamp font-bold text-white hover:text-pink transition-colors line-clamp-1 block mb-2">${p.title}</a>
                 <div class="flex items-baseline space-x-2 mb-4 font-outfit">
                   <span class="font-bold text-base text-white">${formatCurrency(p.price)}</span>
                   ${p.originalPrice ? `<span class="line-through text-xs text-gray-500">${formatCurrency(p.originalPrice)}</span>` : ''}
                 </div>
               </div>
-              <button onclick="window.styleHubStore.addToCart('${p.id}', 1); showToast('Added to bag!');" class="btn-secondary w-full py-3 text-xs">Add to Bag</button>
+              <button onclick="window.styleHubStore.addToCart('${p.id}', 1); showToast('Added to bag!');" class="btn-secondary w-full py-3 text-xs touch-target">Add to Bag</button>
             </div>
           </div>
         `;

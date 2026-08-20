@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLiquidOcean();
   initScrollTextAnimation();
   initBrandKineticScrollAnimation();
+  initFooterAccordions();
 
   // Listen to store updates
   window.addEventListener("cart-updated", () => {
@@ -129,44 +130,96 @@ function initRevealAnimations() {
   });
 }
 
-// Header & Navigation
+// Header & Mobile Navigation Engine
 function initHeaderAndNav() {
-  const openNavBtn = document.getElementById("open-mobile-nav");
-  const closeNavBtn = document.getElementById("close-mobile-nav");
-  const mobileNav = document.getElementById("mobile-nav");
-  const mobileOverlay = document.getElementById("mobile-nav-overlay");
+  const openNavBtns = document.querySelectorAll("#open-mobile-nav, .btn-open-mobile-menu");
+  const closeNavBtns = document.querySelectorAll("#close-mobile-nav, .btn-close-mobile-menu");
+  const mobileNav = document.getElementById("mobile-nav") || document.querySelector(".mobile-nav-luxury");
+  const mobileOverlay = document.getElementById("mobile-nav-overlay") || document.querySelector(".mobile-nav-backdrop");
 
-  if (openNavBtn && mobileNav && mobileOverlay) {
-    const openNav = () => {
-      mobileNav.classList.remove("-translate-x-full");
+  const openNav = () => {
+    if (!mobileNav) return;
+    mobileNav.classList.remove("-translate-x-full");
+    mobileNav.classList.add("is-open");
+    if (mobileOverlay) {
       mobileOverlay.classList.remove("hidden");
-      setTimeout(() => mobileOverlay.classList.add("opacity-100"), 10);
-      document.body.style.overflow = "hidden";
-    };
+      setTimeout(() => {
+        mobileOverlay.classList.add("opacity-100", "is-open");
+      }, 10);
+    }
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+  };
 
-    const closeNav = () => {
-      mobileNav.classList.add("-translate-x-full");
-      mobileOverlay.classList.remove("opacity-100");
-      setTimeout(() => mobileOverlay.classList.add("hidden"), 300);
-      document.body.style.overflow = "";
-    };
+  const closeNav = () => {
+    if (!mobileNav) return;
+    mobileNav.classList.add("-translate-x-full");
+    mobileNav.classList.remove("is-open");
+    if (mobileOverlay) {
+      mobileOverlay.classList.remove("opacity-100", "is-open");
+      setTimeout(() => {
+        mobileOverlay.classList.add("hidden");
+      }, 300);
+    }
+    document.body.style.overflow = "";
+    document.body.style.touchAction = "";
+  };
 
-    openNavBtn.addEventListener("click", openNav);
-    if (closeNavBtn) closeNavBtn.addEventListener("click", closeNav);
-    mobileOverlay.addEventListener("click", closeNav);
+  openNavBtns.forEach(btn => btn.addEventListener("click", openNav));
+  closeNavBtns.forEach(btn => btn.addEventListener("click", closeNav));
+  if (mobileOverlay) mobileOverlay.addEventListener("click", closeNav);
+
+  // Close mobile nav on escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeNav();
+  });
+
+  // Close mobile nav when clicking any nav link
+  if (mobileNav) {
+    mobileNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeNav);
+    });
   }
 
+  // Cart open buttons
   document.querySelectorAll(".btn-open-cart").forEach(btn => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
+      closeNav();
       openMiniCart();
     });
   });
 
+  // Search open buttons
   document.querySelectorAll(".btn-open-search").forEach(btn => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
+      closeNav();
       openSearchModal();
+    });
+  });
+}
+
+// Mobile Footer Accordion Engine
+function initFooterAccordions() {
+  document.querySelectorAll(".footer-accordion-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      // Only execute toggle on mobile / tablet (< 768px)
+      if (window.innerWidth >= 768) return;
+      const parent = btn.closest(".footer-accordion-item");
+      if (!parent) return;
+
+      const isOpen = parent.classList.contains("is-open");
+      // Close other accordions in footer for clean UI
+      document.querySelectorAll(".footer-accordion-item").forEach(item => {
+        if (item !== parent) item.classList.remove("is-open");
+      });
+
+      if (isOpen) {
+        parent.classList.remove("is-open");
+      } else {
+        parent.classList.add("is-open");
+      }
     });
   });
 }

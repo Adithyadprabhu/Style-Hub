@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="utf-8"/>
@@ -27,59 +27,144 @@
 <body class="bg-[#050505] text-[#F5F5F5] font-body antialiased overflow-x-hidden flex flex-col min-h-screen">
 
   <!-- Desktop Glass Floating Navbar -->
-  <header class="glass-nav glass-nav-sticky hidden md:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
-    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
-    
-    <nav class="flex space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
+  <header
+    class="glass-nav glass-nav-sticky hidden lg:flex justify-between items-center w-full px-12 py-5 sticky top-0 z-50 transition-all duration-300">
+    <a class="font-display text-3xl font-bold text-white tracking-tighter hover:text-pink transition-colors"
+      href="index.html">STYLEHUB</a>
+
+    <nav class="flex space-x-8 xl:space-x-10 text-xs font-outfit uppercase tracking-widest font-semibold text-[#A8A8A8]">
       <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=women">WOMEN</a>
       <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=men">MEN</a>
       <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=kids">KIDS</a>
-      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW</a>
-
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="couture.html">ATELIER</a>
+      <a class="hover:text-white transition-colors pink-accent-line pb-1" href="collection.html?category=new">NEW ARRIVALS</a>
     </nav>
-    
+
     <div class="flex items-center space-x-6 text-xs uppercase font-outfit font-semibold tracking-widest text-[#A8A8A8]">
-      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1">
+      <button class="btn-open-search hover:text-white transition-colors flex items-center gap-1.5 touch-target" aria-label="Search Collection">
         <span class="material-symbols-outlined text-lg">search</span> SEARCH
       </button>
-      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center">
+      <a href="account.html?tab=wishlist" class="hover:text-white transition-colors relative flex items-center touch-target" title="My Wishlist" aria-label="View Wishlist">
         <span class="material-symbols-outlined text-lg">favorite</span>
         <span class="wishlist-badge-count badge-count" style="display:none">0</span>
       </a>
-      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1" title="My Account">
+      <a href="account.html" class="hover:text-white transition-colors relative flex items-center gap-1 touch-target"
+        title="My Account" aria-label="My Account">
         <span class="material-symbols-outlined text-lg">account_circle</span>
       </a>
-      <button class="btn-open-cart text-pink transition-colors relative flex items-center gap-1">
+      <button class="btn-open-cart text-pink transition-colors relative flex items-center gap-1 touch-target" aria-label="Shopping Bag">
         <span class="material-symbols-outlined text-lg">shopping_bag</span> BAG
         <span class="cart-badge-count badge-count" style="display:none">0</span>
       </button>
     </div>
   </header>
 
-  <!-- Mobile Header Bar -->
-  <div class="flex md:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
-    <button class="p-2 text-white" id="open-mobile-nav">
-      <span class="material-symbols-outlined">menu</span>
+  <!-- Mobile & Tablet Header Bar (Visible on screens < 1024px) -->
+  <div
+    class="flex lg:hidden justify-between items-center w-full px-5 h-16 bg-[#050505]/95 backdrop-blur-md sticky top-0 z-40 border-b border-white/10 mobile-header-bar">
+    <button class="p-2.5 text-white touch-target btn-open-mobile-menu" id="open-mobile-nav" aria-label="Open Navigation Menu">
+      <span class="material-symbols-outlined text-2xl">menu</span>
     </button>
-    <a class="font-display text-2xl font-bold text-white tracking-tighter" href="index.html">STYLEHUB</a>
-    <div class="flex items-center space-x-2">
-      <button class="btn-open-search p-2 text-white">
-        <span class="material-symbols-outlined">search</span>
+    
+    <a class="font-display text-2xl font-bold text-white tracking-tighter hover:text-pink transition-colors" href="index.html">STYLEHUB</a>
+    
+    <div class="flex items-center space-x-1">
+      <button class="btn-open-search p-2.5 text-white touch-target" aria-label="Search">
+        <span class="material-symbols-outlined text-xl">search</span>
       </button>
-      <a href="account.html" class="p-2 text-white hover:text-pink transition-colors" title="My Account">
-        <span class="material-symbols-outlined">account_circle</span>
+      <a href="account.html?tab=wishlist" class="p-2.5 text-white hover:text-pink transition-colors relative touch-target" title="Wishlist" aria-label="Wishlist">
+        <span class="material-symbols-outlined text-xl">favorite</span>
+        <span class="wishlist-badge-count badge-count" style="display:none">0</span>
       </a>
-      <button class="btn-open-cart p-2 text-white relative">
-        <span class="material-symbols-outlined">shopping_bag</span>
+      <button class="btn-open-cart p-2.5 text-white relative touch-target" aria-label="Open Shopping Bag">
+        <span class="material-symbols-outlined text-xl">shopping_bag</span>
         <span class="cart-badge-count badge-count" style="display:none">0</span>
       </button>
     </div>
   </div>
 
-  <!-- Shopping Bag Section -->
-  <main class="flex-grow w-full max-w-7xl mx-auto px-6 md:px-12 py-12">
+  <!-- Luxury Fullscreen Mobile Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-overlay" aria-hidden="true"></div>
+  <nav
+    class="mobile-nav-luxury"
+    id="mobile-nav"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile Navigation Menu">
     
-    <h1 class="reveal-word-mask font-display text-4xl md:text-6xl font-bold text-white mb-2">YOUR BAG</h1>
+    <div class="flex justify-between items-center mb-6 pb-4 border-b border-white/10">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-white tracking-tight">STYLEHUB</h2>
+        <p class="text-[11px] font-outfit uppercase tracking-[0.25em] text-pink mt-0.5 font-semibold">Haute Couture 2026</p>
+      </div>
+      <button class="p-2.5 text-gray-400 hover:text-white rounded-full bg-white/5 hover:bg-white/10 transition-colors touch-target btn-close-mobile-menu" id="close-mobile-nav" aria-label="Close Menu">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="flex-1 overflow-y-auto space-y-2 pr-1 no-scrollbar">
+      <a class="mobile-nav-link" href="index.html">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">home</span>Home</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+      </a>
+      <a class="mobile-nav-link" href="collection.html?category=women">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">female</span>Women's Collection</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+      </a>
+      <a class="mobile-nav-link" href="collection.html?category=men">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">male</span>Men's Collection</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+      </a>
+      <a class="mobile-nav-link" href="collection.html?category=kids">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">child_care</span>Junior &amp; Kids</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+      </a>
+      <a class="mobile-nav-link" href="couture.html">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg text-gold">auto_awesome</span>Haute Couture Atelier</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+      </a>
+      <a class="mobile-nav-link" href="collection.html?category=new">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">sparkles</span>New Arrivals 2026</span>
+        <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+      </a>
+
+      <div class="pt-4 pb-2 border-t border-white/10 my-2">
+        <span class="text-[10px] uppercase font-outfit tracking-[0.3em] text-gray-500 font-bold px-3 block mb-2">My Luxury Profile</span>
+        <a class="mobile-nav-link" href="account.html">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">person</span>My Account &amp; Orders</span>
+          <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+        </a>
+        <a class="mobile-nav-link" href="account.html?tab=wishlist">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">favorite</span>Saved Wishlist</span>
+          <span class="wishlist-badge-count badge-count" style="display:none">0</span>
+        </a>
+        <a class="mobile-nav-link" href="about.html">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">history_edu</span>Brand Story &amp; Sustainability</span>
+          <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+        </a>
+        <a class="mobile-nav-link" href="contact.html">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">support_agent</span>VIP Concierge Support</span>
+          <span class="material-symbols-outlined text-sm opacity-50">arrow_forward_ios</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Footer Actions -->
+    <div class="pt-4 border-t border-white/10 mt-auto grid grid-cols-2 gap-2">
+      <button class="btn-open-search btn-secondary py-2.5 text-[11px] w-full flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">search</span> Search
+      </button>
+      <button class="btn-open-cart btn-primary py-2.5 text-[11px] w-full flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">shopping_bag</span> Bag
+      </button>
+    </div>
+  </nav>
+
+  <!-- Shopping Bag Section -->
+  <main class="flex-grow w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 py-8 md:py-12">
+    
+    <h1 class="reveal-word-mask font-display section-title-clamp font-bold text-white mb-2">YOUR BAG</h1>
     <p class="text-sm text-gray-400 mb-8 font-body">Review your selected pieces before proceeding to express checkout.</p>
 
     <!-- Free Shipping Progress -->
@@ -111,7 +196,7 @@
             <label class="text-xs font-bold uppercase tracking-widest text-white block mb-2">Promo Code</label>
             <div class="flex gap-2">
               <input id="promo-input" type="text" placeholder="e.g. STYLE10" class="flex-1 px-4 py-2.5 text-xs bg-black border border-white/20 rounded-full text-white focus:outline-none focus:border-pink uppercase"/>
-              <button onclick="applyPromoCode()" class="btn-secondary text-xs px-4 py-2">Apply</button>
+              <button onclick="applyPromoCode()" class="btn-secondary text-xs px-4 py-2 touch-target">Apply</button>
             </div>
             <span id="promo-msg" class="text-[11px] mt-1 block"></span>
           </div>
@@ -144,22 +229,90 @@
 
           <!-- CTAs -->
           <div class="space-y-3">
-            <a href="checkout.html" class="btn-primary w-full py-4 text-xs font-bold uppercase tracking-widest text-center block">CHECKOUT</a>
-            <a href="collection.html" class="btn-secondary w-full py-3 text-xs font-bold uppercase tracking-widest text-center block">CONTINUE SHOPPING</a>
+            <a href="checkout.html" class="btn-primary w-full py-4 text-xs font-bold uppercase tracking-widest text-center block touch-target">CHECKOUT</a>
+            <a href="collection.html" class="btn-secondary w-full py-3 text-xs font-bold uppercase tracking-widest text-center block touch-target">CONTINUE SHOPPING</a>
           </div>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto">
-    <div class="px-6 md:px-12 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit">
-      <p>© 2026 StyleHub. All rights reserved.</p>
-      <div class="mt-4 md:mt-0 flex space-x-6">
-        <a href="index.html" class="hover:text-white">Home</a>
-        <a href="collection.html" class="hover:text-white">Women</a>
-        <a href="checkout.html" class="hover:text-white">Checkout</a>
+  <!-- Oversized Luxury Responsive Footer -->
+  <footer class="w-full bg-[#050505] border-t border-white/10 mt-auto pt-16 safe-bottom-pad">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+      <!-- Top Footer Banner -->
+      <div class="text-center pb-12 md:pb-16 border-b border-white/10">
+        <span class="text-xs uppercase font-outfit tracking-[0.3em] text-pink font-bold mb-3 block">STAY IN STYLE.</span>
+        <h3 class="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-tight">WEAR. EXPRESS. REPEAT.</h3>
+      </div>
+
+      <!-- Responsive Accordion / Grid Links -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-10 py-12 md:py-16 text-xs font-outfit uppercase tracking-widest">
+        <!-- Brand Info -->
+        <div class="pb-6 md:pb-0 border-b md:border-b-0 border-white/10">
+          <span class="font-display text-2xl font-bold text-white tracking-tighter mb-4 block">STYLEHUB</span>
+          <p class="text-gray-400 leading-relaxed font-body normal-case text-sm">
+            Modern luxury fashion blending classical tailoring with digital precision.
+          </p>
+        </div>
+
+        <!-- Shop Accordion Group -->
+        <div class="footer-accordion-item">
+          <button class="footer-accordion-btn">
+            <span>SHOP</span>
+            <span class="material-symbols-outlined footer-accordion-icon">expand_more</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="space-y-3 text-gray-400">
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=women">Women's Collection</a></li>
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=men">Men's Collection</a></li>
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=kids">Kids Collection</a></li>
+              <li><a class="hover:text-white transition-colors" href="couture.html">Haute Couture</a></li>
+              <li><a class="hover:text-white transition-colors" href="collection.html?category=new">New Arrivals</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Company Accordion Group -->
+        <div class="footer-accordion-item">
+          <button class="footer-accordion-btn">
+            <span>COMPANY &amp; ASSISTANCE</span>
+            <span class="material-symbols-outlined footer-accordion-icon">expand_more</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="space-y-3 text-gray-400">
+              <li><a class="hover:text-white transition-colors" href="about.html">About Us &amp; Atelier</a></li>
+              <li><a class="hover:text-white transition-colors" href="contact.html">Contact &amp; Store Locator</a></li>
+              <li><a class="hover:text-white transition-colors" href="account.html">Customer Service</a></li>
+              <li><a class="hover:text-white transition-colors" href="checkout.html">Shipping &amp; Returns</a></li>
+              <li><a class="hover:text-white transition-colors" href="account.html">Track Order</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Social Accordion Group -->
+        <div class="footer-accordion-item">
+          <button class="footer-accordion-btn">
+            <span>SOCIAL &amp; CONCIERGE</span>
+            <span class="material-symbols-outlined footer-accordion-icon">expand_more</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="space-y-3 text-gray-400">
+              <li><a class="hover:text-pink transition-colors" href="#">Instagram</a></li>
+              <li><a class="hover:text-pink transition-colors" href="#">X / Twitter</a></li>
+              <li><a class="hover:text-pink transition-colors" href="#">LinkedIn</a></li>
+              <li><a class="hover:text-pink transition-colors" href="contact.html">VIP Appointments</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bottom -->
+      <div
+        class="py-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-outfit gap-3">
+        <p>© 2026 StyleHub. All rights reserved.</p>
+        <p>Curated with Luxury Fashion UI</p>
       </div>
     </div>
   </footer>

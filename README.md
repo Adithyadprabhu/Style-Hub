@@ -7,7 +7,7 @@
 
 ## 🌐 Live Demo & Hosting
 
-- **Live Website URL**: [https://your-stylehub-link.vercel.app](https://your-stylehub-link.vercel.app) *(Replace with your live host link)*
+- **Live Website URL**: [https://your-stylehub-link.vercel.app](https://stylehub5.netlify.app/)
 - **GitHub Repository**: [https://github.com/Adithyadprabhu/Style-Hub](https://github.com/Adithyadprabhu/Style-Hub)
 
 ---
